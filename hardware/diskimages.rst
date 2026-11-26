@@ -240,6 +240,10 @@ Supported formats:
     - .ccd + .img + .sub
     - 
 
+  * - BlindWrite
+    - .b5t / .b6t
+    - Only BlindWrite 5 and 6 formats are supported.
+
   * - `CHD <https://docs.mamedev.org/tools/chdman.html>`_
     - .chd
     - The :ref:`usage/preferences:Precache CHD files into memory` option preloads uncompressed image contents into RAM for improved performance.
