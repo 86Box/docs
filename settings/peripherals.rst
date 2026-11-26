@@ -88,8 +88,8 @@ Emulate the IBM PC Convertible's soft power off interface, which allows supporte
 
 The I/O port used by this interface can be configured through the *Configure* button.
 
-|isa_memory| ISA Memory Expansion
----------------------------------
+|isa_memory| ISA/MCA Memory Expansion
+-------------------------------------
 
 Add up to four memory expansion cards, for machines which support memory expansion through the ISA or MCA bus. Click |clear| to search for cards by name.
 
