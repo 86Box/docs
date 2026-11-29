@@ -16,6 +16,14 @@ This |page| contains important notes related to various devices emulated by 86Bo
 
 * The driver included with Windows NT 3.1 does not properly support the extra video modes that are unlocked when the card is configured with 1 MB of video memory.
 
+.. rubric:: Rage XL
+
+* Certain drivers made for Windows 98/ME require both an ACPI machine and the OS itself to use the ACPI drivers. Without ACPI enabled in the OS, these drivers will either exhibit serious issues or crash the OS during certain operations, such as corruption when fullscreening MS-DOS Prompt windows, shutting down/rebooting Windows when it displays the shutting down picture, system crashes when playing back DVD videos, etc. Ensure ACPI is enabled in Windows itself before installing those.
+
+.. rubric:: Weitek Power 9100
+
+* DSystems Papilio UltraCAD Windows 9x drivers made for the DSystems Papilio UltraCAD cards cannot work properly on Windows 98 or later OSes due to a bug in the driver itself causing missing/broken elements in the window graphics or even corrupted graphics being drawn in rare cases. Use other drivers if possible.
+
 |sound| Sound
 -------------
 
