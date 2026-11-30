@@ -8,28 +8,7 @@ The following files are of particular interest:
 * ``./CMakeLists.txt`` is the top level file, which defines the 86Box project and available configuration options;
 * ``./src/CMakeLists.txt`` defines the main 86Box executable target
 
-Toolchain files
----------------
-
-Toolchain files are contained in the ``cmake`` directory. They define compiler flags and the 86Box-specific ``Release``, ``Debug`` and ``Optimized`` build types.
-
-It is not required to use the included toolchain files, but it is highly recommended to make sure your build is compiled with the same configuration as used by the rest of the team and our userbase.
-
-The currently included files are:
-
-* ``flags-gcc.cmake`` contains the generic flags used by GCC-like compilers
-  
-  * ``flags-gcc-<arch>.cmake`` includes flags specific to builds for a given architecture
-
-* ``llvm-win32-<arch>.cmake`` defines the build environment for use with LLVM/clang and vcpkg on Windows
-
-Toolchain files are consumed during the initial project generation stage by passing their path in the ``CMAKE_TOOLCHAIN_FILE`` variable, e.g.:
-
-.. code-block:: bash
-
-    $ cmake … -D CMAKE_TOOLCHAIN_FILE=./cmake/flags-gcc-x86_64.cmake
-
-.. note:: When using vcpkg, which uses its own toolchain file, the 86Box toolchain files must be chainloaded using the ``VCPKG_CHAINLOAD_TOOLCHAIN_FILE`` variable.
+.. note:: Earlier versions of 86Box included toolchain files in the ``cmake`` directory, which had to be passed in the ``CMAKE_TOOLCHAIN_FILE`` variable to build with the recommended compiler flags. These flags are now applied automatically, so the toolchain files are no longer required. They are deprecated and will be removed in a future release; attempting to use them produces a warning during project generation. If your CMake command line contains a ``-D CMAKE_TOOLCHAIN_FILE=./cmake/…`` or ``--toolchain`` option pointing to one of these files, simply remove it.
 
 Presets
 -------
@@ -59,10 +38,16 @@ The ``CMakePresets.json`` file contains several common compilation options for 8
       - ✔
       - ✔
       - ✖
+    * - ``ultra_debug``
+      - ✔
+      - ✔
+      - ✖
     * - ``optimized``
       - ✖
       - ✖
       - ✔
+
+The ``ultra_debug`` preset disables all compiler optimizations and includes extended debug information, which makes it easier to step through the code in a debugger at the cost of performance. The ``optimized`` preset enables link-time optimization and tunes the build for the CPU of the machine it is compiled on, so the resulting executable may not run on other machines.
 
 The presets are consumed during the initial project generation stage by using the ``--preset`` CMake command line option, e.g.:
 
@@ -92,7 +77,7 @@ Prerequisites
 
 The build process requires the following tools:
 
-* CMake (>= 3.15)
+* CMake (>= 3.16)
 * ``pkg-config``
 * libatomic
 
@@ -100,14 +85,21 @@ Development files for the following libraries are also needed:
 
 * FluidSynth
 * FreeType
+* libarchive
 * libpng
 * libslirp
 * libsndfile
 * RtMidi
 * SDL3
+* zlib
+* zstd
 * OpenAL (by default) or FAudio (installing FAudio is optional on Windows)
 * libserialport (optional, needed for external OPL2Board support)
-* Qt5 or Qt6 (optional, can be disabled)
+* libvdeplug (optional, needed for VDE networking support)
+* Vulkan headers (optional, needed for Vulkan renderer support)
+* Qt 6 (optional, can be disabled)
+
+.. note:: Qt 6 is used by default. Building with Qt 5 is still possible by passing ``-D USE_QT6=OFF`` when generating the project; in that case, install the Qt 5 equivalents of the Qt packages listed below.
 
 Obtaining the dependencies
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -124,8 +116,10 @@ MSYS2
                   $MINGW_PACKAGE_PREFIX-zstd $MINGW_PACKAGE_PREFIX-libpng \
                   $MINGW_PACKAGE_PREFIX-rtmidi $MINGW_PACKAGE_PREFIX-fluidsynth \
                   $MINGW_PACKAGE_PREFIX-libslirp $MINGW_PACKAGE_PREFIX-libsndfile \
-                  $MINGW_PACKAGE_PREFIX-qt5-static \
-                  $MINGW_PACKAGE_PREFIX-qt5-translations \
+                  $MINGW_PACKAGE_PREFIX-libarchive $MINGW_PACKAGE_PREFIX-libserialport \
+                  $MINGW_PACKAGE_PREFIX-qt6-static \
+                  $MINGW_PACKAGE_PREFIX-qt6-translations \
+                  $MINGW_PACKAGE_PREFIX-libwebp $MINGW_PACKAGE_PREFIX-libtiff \
                   $MINGW_PACKAGE_PREFIX-vulkan-headers
 
 
@@ -140,9 +134,11 @@ Ubuntu, Debian
                        pkg-config ninja-build libfreetype-dev libsdl3-dev \
                        libzstd-dev libpng-dev libopenal-dev librtmidi-dev \
                        libfluidsynth-dev libsndfile1-dev libserialport-dev \
-                       qtbase5-dev qtbase5-private-dev qttools5-dev \
+                       qt6-base-dev qt6-base-private-dev qt6-tools-dev \
+                       qt6-tools-dev-tools qt6-l10n-tools qt6-translations-l10n \
                        libevdev-dev libxkbcommon-dev \
-                       libxkbcommon-x11-dev libslirp-dev
+                       libxkbcommon-x11-dev libslirp-dev libarchive-dev \
+                       libvdeplug-dev libvulkan-dev
 
 
 Arch
@@ -151,10 +147,10 @@ Arch
 .. code-block:: bash
   
     $ sudo pacman -Sy base-devel cmake pkgconf ninja \
-                      libfreetype sdl2 zstd libpng openal rtmidi libslirp \
-                      fluidsynth libsndfile libserialport qt5-base \
-                      qt5-xcb-private-headers qt5-tools libevdev libxkbcommon \
-                      libxkbcommon-x11 vulkan-devel
+                      freetype2 sdl3 zstd libpng openal rtmidi libslirp \
+                      fluidsynth libsndfile libserialport qt6-base \
+                      qt6-tools libevdev libxkbcommon \
+                      libxkbcommon-x11 vulkan-devel libarchive
 
 
 Fedora
@@ -169,11 +165,11 @@ Fedora
                            freetype-devel SDL3-devel libatomic libzstd-devel \
                            libpng-devel libslirp-devel libXi-devel \
                            openal-soft-devel rtmidi-devel fluidsynth-devel \
-                           libsndfile-devel libserialport-devel qt5-linguist \
-                           qt5-qtconfiguration-devel qt5-qtbase-private-devel \
-                           qt5-qtbase-static wayland-devel libevdev-devel \
+                           libsndfile-devel libserialport-devel qt6-linguist \
+                           qt6-qtbase-devel qt6-qtbase-private-devel \
+                           qt6-qttools-devel wayland-devel libevdev-devel \
                            libxkbcommon-x11-devel zlib-ng-compat-static \
-                           libpng-static
+                           libpng-static libarchive-devel
 
 
 
@@ -184,7 +180,14 @@ macOS (Homebrew)
 
     $ brew install cmake ninja pkg-config freetype sdl3 zstd libpng \
                    openal-soft rtmidi libslirp fluid-synth libsndfile \
-                   libserialport qt@5
+                   libserialport libarchive vde vulkan-headers qt
+
+.. note:: Some of these packages (OpenAL Soft and libarchive) are keg-only, meaning Homebrew does not link them into its default prefix. Point CMake to them by appending the following options when generating the project:
+
+   .. code-block:: bash
+
+        -D OpenAL_ROOT=$(brew --prefix openal-soft) \
+        -D LibArchive_ROOT=$(brew --prefix libarchive)
 
 
 FreeBSD
@@ -193,7 +196,8 @@ FreeBSD
 .. code-block:: bash
 
     $ pkg install cmake pkgconf freetype-gl sdl3 zstd libspng openal-soft \
-                  rtmidi qt5 libslirp fluidsynth libsndfile
+                  rtmidi qt6-base qt6-tools libslirp fluidsynth libsndfile \
+                  libarchive
 
 .. note:: If you get an error about ``linux/input.h`` while building, this is due to ``libevdev.h`` mistakenly importing a Linux header file on FreeBSD. Copy the full path of ``libevdev.h`` from the error and open it with an editor. Within the file, replace the ``linux/input.h`` reference with ``dev/evdev/input.h`` and try building again.
 
@@ -211,7 +215,7 @@ Building 86Box can generally be condensed to the following steps:
 
    Build directory is where the resulting binaries and other build artifacts will be stored. Source directory is the location of the 86Box source code.
 
-   Toolchain files and presets are specified at this point by using the respective options.
+   Presets are specified at this point by using the ``--preset`` option.
 
    Other options can be specified using the ``-D`` option, e.g. ``-D NEW_DYNAREC=ON`` enables the new dynamic recompiler. See ``CMakeLists.txt`` in the root of the repository for the full list of available options.
 
