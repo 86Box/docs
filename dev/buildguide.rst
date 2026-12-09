@@ -93,7 +93,7 @@ Development files for the following libraries are also needed:
 * SDL3
 * zlib
 * zstd
-* OpenAL (by default) or FAudio (installing FAudio is optional on Windows)
+* OpenAL
 * libserialport (optional, needed for external OPL2Board support)
 * libvdeplug (optional, needed for VDE networking support)
 * Vulkan headers (optional, needed for Vulkan renderer support)
