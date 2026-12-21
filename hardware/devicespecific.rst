@@ -8,6 +8,12 @@ This |page| contains important notes related to various devices emulated by 86Bo
 |display| Display
 -----------------
 
+.. rubric:: Conexant Fusion 878A
+
+* Certain AVerTV releases made for the AVermedia AVerTV GO will not output any video properly on processors without MMX, and certain other releases may instead crash on emulated processors with MMX due to a bug in the application itself if video enhancement effects are enabled.
+
+* The FM radio program as bundled with certain PCTV Studio releases will time out autoscanning for FM stations if the first one is configured to be present in the 95.0 MHz (or later) frequencies.
+
 .. rubric:: ATI Mach64GX
 
 * After creating an emulated machine or :ref:`wiping NVRAM <usage/manager:Machine list>`, the card must be configured using the ``INSTALL.EXE`` DOS utility included with Windows driver packages, otherwise the drivers for many operating systems will exhibit issues.
