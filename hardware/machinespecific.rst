@@ -173,6 +173,12 @@ Slot 2
 
 * Since BIOS images of two machines are identical, they are merged into one machine. The only difference between S2DGE and S2DGU is that S2DGU is equipped with an on-board Adaptec AIC-7890 SCSI controller.
 
+* ACPI :ref:`does not work correctly <brokenacpi>` on Rev 1.6 BIOS.
+
+.. rubric:: Supermicro S2DG2
+
+* ACPI :ref:`does not work correctly <brokenacpi>`.
+
 Socket 370
 ----------
 
