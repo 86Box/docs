@@ -165,6 +165,10 @@ Slot 1/2
 Slot 2
 ------
 
+.. rubric:: Acer M21A
+
+* ECC is needed to be enabled to avoid RAM Parity Error in BIOS.
+
 .. rubric:: Gigabyte GA-6GXU
 
 * The BIOS display will corrupt itself during the memory test if the maximum of 2048 MB RAM is selected. This is a visual glitch which does not otherwise negatively impact the machine.
