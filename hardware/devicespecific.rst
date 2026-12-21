@@ -18,7 +18,7 @@ This |page| contains important notes related to various devices emulated by 86Bo
 
 .. rubric:: Rage XL
 
-* Certain drivers made for Windows 98/ME require both an ACPI machine and the OS itself to use the ACPI drivers. Without ACPI enabled in the OS, these drivers will either exhibit serious issues or crash the OS during certain operations, such as corruption when fullscreening MS-DOS Prompt windows, shutting down/rebooting Windows when it displays the shutting down picture, system crashes when playing back DVD videos, etc. Ensure ACPI is enabled in Windows itself before installing those.
+* Certain drivers made for Windows 98/ME require both an ACPI machine and the OS itself to use the ACPI drivers. Without ACPI enabled in the OS, these drivers will either exhibit serious issues or crash the OS during certain operations, such as corruption when fullscreening MS-DOS Prompt windows, shutting down/rebooting Windows when it displays the shutting down screens, system or application crashes when playing back DVD videos, etc. Ensure ACPI is enabled in Windows itself before installing those.
 
 .. rubric:: Weitek Power 9100
 
