@@ -6,6 +6,7 @@ This section documents the internal **Application Programming Interface** for ex
 .. toctree::
    :maxdepth: 1
 
+   machine
    device
    timer
    thread
