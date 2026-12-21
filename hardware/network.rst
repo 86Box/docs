@@ -26,6 +26,28 @@ The host can be reached through IP address 10.0.\ *x*\ .2, while other devices o
 
 .. note:: SLiRP is only capable of routing TCP and UDP traffic, with limited ICMP ping support. Other protocols such as IPX and NetBEUI can only be used with the other network modes.
 
+SLiRP network address
+^^^^^^^^^^^^^^^^^^^^^
+
+The private network provided by SLiRP can be moved to any /24 IPv4 block by changing its “Subnet” field, the GUI offers a text field that accepts three dotted octets, with the default subnet prefix displayed if no custom subnet is specified.
+
+This may be especially of use to reach LAN resources, if the default 10.0.2, 10.0.3, 10.0.4, or 10.0.5 subnets conflict with those used on your home network and you wish to access the resources on said network.
+
+The host addresses within the custom network cannot be changed; for instance, if the network is configured to 192.168.86.0, then the emulated machine's IP will be 192.168.86.15, using the same rules specified in the previous section.
+
+.. note:: It is **strongly** advised that custom subnets stay within the reserved private-use ranges of IPv4 as specified in `RFC 1981 <https://www.rfc-editor.org/info/rfc1918/>`_.  These subnet ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.  Using subnets outside of these ranges may impact the ability to access Internet resources.
+
+SLiRP port forwarding
+^^^^^^^^^^^^^^^^^^^^^
+
+Port forwarding allows the host system and other devices on its network to access TCP and UDP servers running on the emulated machine.
+
+For each port forward, you must define a protocol type of TCP or UDP, as well as an external port and internal port.  External ports are what non-86Box processes and computers access the resource by, while the internal port is what the guest operating system initiates the connection on.  External ports below 1024 are not bindable on non-Windows operating systems as non-root users.
+
+The host system can access forwarded ports through 127.0.0.1 or its own IP address, while other devices on the network can access them through the host's IP address.
+
+.. note:: The emulated machine's IP address must end in .15 (the default IP provided through DHCP) for port forwarding to work.
+
 PCap
 ----
 
@@ -281,58 +303,3 @@ Example configuration for Windows 98
 12. Skip setting up an e-mail account and click *Next* then *Finish*.
 
 To connect through dial-up, open Internet Explorer and click *Connect* when prompted. When the *Terminal Screen* shows up, click *Continue* and the connection will be established.
-
-Advanced networking features
-----------------------------
-
-The following advanced features can be accessed by directly editing the emulated machine's configuration file, which is ``86box.cfg`` by default.
-
-SLiRP network address
-^^^^^^^^^^^^^^^^^^^^^
-
-The private network provided by SLiRP can be moved to any /24 IPv4 block through the ``net_XX_addr`` directive in the ``[Network]`` section of the configuration file, where ``XX`` is the number of the emulated network card, in the range of 01 to 04.
-
-The host addresses within the custom network cannot be changed; for instance, if the network is configured to 192.168.86.0, then the emulated machine's IP will be 192.168.86.15.
-
-.. note:: Any IP passed to ``net_XX_addr`` that is not a /24 network address (ending in .0) will be ignored.
-
-.. container:: toggle-always-show
-
-    .. container:: toggle-header
-
-        Example: change first network card's SLiRP network to 192.168.86.0/24
-
-    .. code-block:: none
-
-        [Network]
-        net_01_net_type = slirp
-        net_01_addr = 192.168.86.0
-
-SLiRP port forwarding
-^^^^^^^^^^^^^^^^^^^^^
-
-Port forwarding allows the host system and other devices on its network to access TCP and UDP servers running on the emulated machine. This feature is configured through the ``[SLiRP Port Forwarding #x]`` section of the configuration file, where ``x`` is the number of the emulated network card, in the range of 1 to 4.
-
-Each port forward must be assigned a number, starting at 0 and counting up (skipping a number will result in all subsequent port forwards being ignored), which replaces ``X`` on the following directives:
-
-* ``X_protocol``: Port type: ``tcp`` or ``udp`` (default: ``tcp``)
-* ``X_external``: Port number on the host (default: same port number as ``X_internal``)
-* ``X_internal``: Port number on the emulated machine (default: same port number as ``X_external``)
-
-The host system can access forwarded ports through 127.0.0.1 or its own IP address, while other devices on the network can access them through the host's IP address.
-
-.. note:: The emulated machine's IP address must end in .15 (the default IP provided through DHCP) for port forwarding to work.
-
-.. container:: toggle-always-show
-
-    .. container:: toggle-header
-
-        Example: forward host TCP port 8080 to emulated machine port 80, and host UDP port 5555 to emulated machine port 5555
-
-    .. code-block:: none
-
-        [SLiRP Port Forwarding #1]
-        0_external = 8080
-        0_internal = 80
-        1_protocol = udp
-        1_external = 5555
