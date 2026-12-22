@@ -39,13 +39,19 @@ Command line options
   * - ``--automation-hold``
     - Start with the machine held, so no emulated time passes until a client asks for it.
 
+  * - ``--automation-seed n``
+    - Make the random numbers used by the emulator, such as those in generated MAC addresses and floppy weak bits, repeatable from the number ``n``.
+
   * - ``--automation-token-file path``
     - TCP only: where to write the access token. The default is ``automation.token`` in the machine's folder.
 
   * - ``--automation-allow-remote``
     - TCP only: allow listening on an address other than loopback.
 
-Over TCP, every connection must first send the per-run random token from the token file. 86Box refuses addresses other than loopback unless ``--automation-allow-remote`` is given. The protocol isn't encrypted, and a client with access controls the machine completely, including its memory. Prefer the domain socket where it's available.
+  * - ``--automation-insecure``
+    - TCP only: accept connections without the access token. Any program on the host, or any device on the network if used alongside ``--automation-allow-remote``, will be able to control the machine.
+
+Over TCP, every connection must first send the per-run random token from the token file, unless ``--automation-insecure`` is given. 86Box refuses addresses other than loopback unless ``--automation-allow-remote`` is given. The protocol isn't encrypted, and a client with access controls the machine completely, including its memory. Prefer the domain socket where it's available.
 
 Protocol
 --------

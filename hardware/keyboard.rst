@@ -58,7 +58,7 @@ macOS
 Special keys
 ------------
 
-Some keyboards provide additional function or otherwise special keys on top of the standard PC layout. Those keys are mapped to ones present on modern keyboards within reason.
+Some keyboards provide additional function or otherwise special keys on top of the standard PC layout. Those keys are mapped to ones present on modern keyboards within reason. All non-multimedia keys can also be accessed through the :ref:`software keyboard <usage/menubar:Software keyboard>`.
 
 Multimedia keys
 ^^^^^^^^^^^^^^^

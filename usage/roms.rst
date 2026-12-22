@@ -45,11 +45,48 @@ The following locations are searched on macOS:
 
 .. note:: If 86Box cannot find any ROM dumps even after you extracted the set into one of the directories listed above, please make sure that the ``roms`` folder name does not contain a hidden extension. This can be fixed by selecting the folder in Finder, choosing *Get Info* in the context menu or the *File* menu, and renaming the folder in the *Name & Extension* section of the information window.
 
+Roland MIDI ROMs
+----------------
+
+ROMs for Roland synthesizers are **not included** in the ROM set for copyright reasons, and must be obtained separately before you can use any of the Roland :ref:`MIDI output devices <settings/sound:MIDI Out Device>`.
+
+For the **Roland MT-32**, **CM-32L** and **CM-32LN Emulation** devices, place the following files within the ROM set. A device will not be listed on the settings until its files are present.
+
+.. list-table::
+  :class: literal-table
+  :header-rows: 1
+
+  * - Device
+    - Control ROM
+    - PCM ROM
+
+  * - Roland MT-32
+    - ``sound/mt32/MT32_CONTROL.ROM``
+    - ``sound/mt32/MT32_PCM.ROM``
+
+  * - Roland MT-32 (New)
+    - ``sound/mt32_new/MT32_CONTROL.ROM``
+    - ``sound/mt32_new/MT32_PCM.ROM``
+
+  * - Roland CM-32L
+    - ``sound/cm32l/CM32L_CONTROL.ROM``
+    - ``sound/cm32l/CM32L_PCM.ROM``
+
+  * - Roland CM-32LN
+    - ``sound/cm32ln/CM32LN_CONTROL.ROM``
+    - ``sound/cm32ln/CM32LN_PCM.ROM``
+
+The **Roland Sound Canvas** and **Roland synthesizers (88emu)** devices require both a CLAP plugin and respective ROMs. Follow the plugin's instructions to obtain the plugin and set up its ROMs. The plugin can be installed to a ``plugins`` directory within the ROM set, to any directory listed in the ``CLAP_PATH`` environment variable, or to one of the standard locations for CLAP plugins:
+
+* **Windows:** ``%COMMONPROGRAMFILES%\CLAP`` or ``%LOCALAPPDATA%\Programs\Common\CLAP``
+* **Linux:** ``~/.clap`` or ``/usr/lib/clap``
+* **macOS:** ``~/Library/Audio/Plug-Ins/CLAP`` or ``/Library/Audio/Plug-Ins/CLAP``
+
 Asset pack
 ----------
 
 Some features also require an **asset pack**, which is included with release builds of 86Box downloaded from `GitHub <https://github.com/86Box/86Box/releases/latest>`_, as the ``assets`` folder inside the downloaded archive on Windows, or embedded within the application on Linux and macOS. It must be installed manually in other situations, such as when using :doc:`advanced builds </dev/builds>`.
 
-Currently, the :ref:`floppy audio <settings/floppycdrom:|floppy_tab| Floppy drives>` and :ref:`hard disk audio <settings/hdd:Model / Audio>` features require the asset pack to be installed.
+Currently, the :ref:`floppy audio <settings/floppycdrom:|floppy_tab| Floppy drives>` and :ref:`hard disk audio <settings/hdd:Model and audio>` features require the asset pack to be installed.
 
 The **same search path mechanism** :ref:`described above <usage/roms:Search path>` applies to the asset pack, but with a directory named ``assets`` instead of ``roms``. The ``-A`` or ``--assetpath`` command line argument can be used to specify a custom location.

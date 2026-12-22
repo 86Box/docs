@@ -20,6 +20,13 @@ Memory
 
 Amount of RAM to give the emulated machine. The minimum and maximum allowed amounts of RAM will vary depending on the machine selected above.
 
+ECC
+^^^
+
+Install memory modules with error correction (ECC), as required by some BIOSes and tested by server and workstation software. Only available on machines with chipsets where ECC is emulated, which include the Intel 440BX, 440GX, and SMSC VictoryBX-66.
+
+*Correctable error rate* enables reporting of simulated memory errors, at the specified average number of errors per hour. The contents of the memory are never changed. Set it to 0 to disable error simulation.
+
 Synchronize with host clock
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -27,7 +34,7 @@ Automatically copy your host system's date and/or time over to the emulated mach
 
 *Time zone* selects whether or not to use the host system's configured timezone for the machine's hardware clock, which depends on the emulated operating system: *Local* uses the timezone and is ideal for DOS and Windows, while *UTC* uses Coordinated Universal Time and is ideal for Linux.
 
-*Date* selects how the clock's date is handled: *Match the host* uses the current year and date, *Offset the year by* uses the current date while adding or subtracting from the current year, *Always use this year* uses the current date in the specified year, and *Do not synchronize the date* disables date synchronization.
+*Date* selects how the clock's date is handled: *Match the host* uses the current year and date, *Offset the year by* uses the current date while adding or subtracting from the current year, *Always use the year* uses the current date in the specified year, and *Do not synchronize the date* disables date synchronization.
 
 |processor| Processor
 ---------------------
@@ -35,7 +42,9 @@ Automatically copy your host system's date and/or time over to the emulated mach
 CPU type / Frequency
 ^^^^^^^^^^^^^^^^^^^^
 
-Main processor to emulate. The *Speed* box lists all available speed grades for the processor family selected on the *CPU type* box. These boxes only list processor types and speed grades supported by the machine selected above.
+Main processor to emulate. The *Frequency* box lists all available speed grades for the processor family selected on the *CPU type* box. These boxes only list processor types and speed grades supported by the machine selected above.
+
+Speed grades which were never officially sold are marked as *Underclocked*, *Overclocked* or *Engineering Sample*.
 
 FPU
 ^^^
@@ -45,12 +54,12 @@ Math co-processor to emulate. This box is not available if the processor selecte
 Wait states
 ^^^^^^^^^^^
 
-Number of memory wait states to use on a 286- or 386-class processor. This box is not available if any other processor family is selected above.
+Number of memory wait states to use on a 286- or 386SX-class processor. This box is not available if any other processor family is selected above.
 
-Softfloat FPU
-^^^^^^^^^^^^^
+Weitek WTL 3167/4167 coprocessor
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Enable a slower but more accurate math co-processor emulation, for running a limited set of operating systems and applications which demand full 80-bit precision from the floating point unit.
+Emulate a Weitek memory-mapped math co-processor, for the few professional applications which support it. The WTL 3167 is emulated on machines with a 386DX processor socket, and the WTL 4167 on machines with a 486 processor. It can be combined with the standard co-processor selected above.
 
 |performance| Performance
 -------------------------
@@ -58,12 +67,11 @@ Enable a slower but more accurate math co-processor emulation, for running a lim
 PIT mode
 ^^^^^^^^
 
-Programmable Interval Timer emulation mode. **Auto** should cover most use cases, automatically selecting **Fast** mode on 486-class and newer processors or **Slow** mode on older ones. A limited set of timing-sensitive applications require **Slow** mode, which is slower but more accurate.
+Emulation mode for the Programmable Interval Timer:
 
-Use the 486 interpreter for 286 and 386 processors
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-Enable a faster but less accurate CPU emulation engine on 286- or 386-class processors. Recommended for low-end host systems which are struggling to emulate faster 386s. This option is not available if any other processor family is selected above.
+* **Auto:** choose the recommended mode for the emulated machine, which is **Fast** on 486-class and newer processors or **Accurate** on older ones. This covers most use cases.
+* **Accurate:** advance the timer counters on every tick like the real chip. Slower, but required by a limited set of timing-sensitive applications.
+* **Fast:** only update the timer counters on demand.
 
 Dynamic recompiler
 ^^^^^^^^^^^^^^^^^^
@@ -72,25 +80,21 @@ Enable the dynamic recompiler, which provides faster but less accurate CPU emula
 
 .. note:: The recompiler can be disabled temporarily (even on processors where it is mandatory) through an option on the :ref:`Action menu <usage/menubar:Action>`, in the unlikely event that an application performs worse with the recompiler enabled. Selecting this temporary option again or restarting 86Box will reenable the recompiler.
 
-Accurate FPU environment on the dynamic recompiler
+Use the 486 interpreter for 286 and 386 processors
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Enable to remove some performance shortcuts in the math co-processor emulation while using the dynamic recompiler, for running a limited set of applications which demand access to floating point unit instruction state. Can be combined with :ref:`Softfloat <settings/machine:Softfloat FPU>` for maximum FPU accuracy at a high performance cost.
+Enable a faster but less accurate CPU emulation engine on 286- or 386-class processors. Recommended for low-end host systems which are struggling to emulate faster 386s. This option has no effect while the dynamic recompiler is enabled, and is not available if any other processor family is selected above.
 
-Block linking on the dynamic recompiler
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Use the legacy 8088/8086/V20/V30 cores
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Enable a dynamic recompiler optimization which is known to improve emulation speed in most cases, but reduce it in a limited set of applications.
+Emulate 8088, 8086, V20 and V30 processors with the engine from previous 86Box versions, instead of the new cycle-exact one. Faster but less accurate. Recommended for low-end host systems which are struggling to emulate these processors.
 
-Debug registers on 486 and later processors
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Accuracy
+^^^^^^^^
 
-Enable the hardware breakpoint/watchpoint functionality on 486-class or newer processors, for running software debuggers and copy-protected games which require it, at the cost of slower emulation. This functionality is always enabled on 386-class processors.
+These options are only required by software which depends on very specific hardware behavior. **Enabling them can greatly reduce performance.**
 
-CPU frame size
-^^^^^^^^^^^^^^
-
-Change the emulator's frame timing behavior. This mostly affects the smoothness of the emulated mouse and other input peripherals.
-
-* **Larger frames (less smooth):** same behavior as 86Box 4.2.1 and older. Switching to it may improve performance on low-end host systems, at the expense of reduced input smoothness.
-* **Smaller frames (smoother):** the new default behavior introduced in 86Box 5.0, which improves input smoothness.
+* **Exact 80-bit FPU arithmetic (SoftFloat):** enable a slower but more accurate math co-processor emulation, for running a limited set of operating systems and applications which demand full 80-bit precision from the floating point unit. Previously known as *Softfloat FPU*.
+* **Track FPU instruction and data pointers:** keep the math co-processor's last instruction and operand pointers up to date while using the dynamic recompiler, for running a limited set of applications which demand access to that state. Can be combined with the option above for maximum FPU accuracy.
+* **Debug registers on 486 and later processors:** enable the hardware breakpoint/watchpoint functionality on 486-class or newer processors, for running software debuggers and copy-protected games which require it. This functionality is always enabled on 386-class processors.

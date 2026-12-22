@@ -13,19 +13,27 @@ Video card to emulate. This box only lists cards supported by the machine's expa
 
 The *Configure* button opens a new window with settings specific to the selected video card, such as the amount of video memory.
 
-Video #2
-^^^^^^^^
+Video #2-#4
+^^^^^^^^^^^
 
-Optional secondary video card to emulate. Click |clear| to search for cards by name or bus. Only the **MDA**, **Hercules**, **Hercules Plus** and a limited set of **PCI/AGP VGA** cards are currently supported as secondary options. The secondary card's video output is displayed on a separate window.
+Optional additional video cards to emulate, for multi-monitor configurations. Click |clear| to search for cards by name or bus. Each additional card's video output is displayed on a separate window; see the :ref:`View menu <usage/menubar:View>` for options related to these windows.
 
-As with the primary card above, the *Configure* button can be used to configure the selected card.
+These boxes only list cards which can be installed alongside the ones already selected, according to the same rules which apply to real hardware:
+
+* **PCI** and **AGP** cards which support multi-monitor operation can be combined with other PCI or AGP cards. Only a single AGP card can be installed.
+* One monochrome card, such as the **MDA**, **Hercules** or **Hercules Plus**, can be added alongside any color card.
+* **CGA**, **EGA** and **(S)VGA** cards on the ISA bus cannot be combined with each other or with PCI and AGP cards, as they share resources. An IBM EGA can still be added as an additional card to an MDA or CGA system.
+
+As with the primary card above, the *Configure* buttons can be used to configure the selected cards.
 
 Voodoo 1 or 2 Graphics
 ^^^^^^^^^^^^^^^^^^^^^^
 
 Emulate a **3dfx Voodoo** add-on 3D accelerator, connected to both the PCI bus and the video card selected above.
 
-.. note:: The **Voodoo Banshee** and **Voodoo 3** are independent video cards, which are not found here; they must be selected on the :ref:`settings/display:Video` box above, and this Voodoo Graphics option **cannot be selected** alongside them. For these cards, the *Configure* button next to the :ref:`settings/display:Video` box provides similar settings to the ones listed below.
+.. note::
+  * This option and the other accelerator options below are enabled only if they're supported by the emulated machine and the video cards selected above.
+  * The **Voodoo Banshee** and **Voodoo 3** are independent video cards, which are not found here; they must be selected on one of the :ref:`video card <settings/display:Video>` boxes above, and this Voodoo Graphics option **cannot be selected** alongside them. For these cards, the *Configure* button next to the :ref:`settings/display:Video` box provides similar settings to the ones listed below.
 
 The *Configure* button opens a new window with settings specific to the accelerator card:
 
@@ -67,12 +75,47 @@ The *Configure* buttons next to each card open a new window with settings specif
 
 .. note:: Pairing the 8514/A and XGA with each other or with video cards from **ATI** or **S3** may result in compatibility issues, as each card implements a set of 8514/A features.
 
+PC-98 Window Accelerator Board
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Emulate a graphics accelerator board for the **NEC PC-98** series, connected to the C-BUS or the PC-9821 local bus. Only available on PC-98 machines.
+
+The *Configure* button opens a new window for selecting the board model and changing its settings. NEC, MELCO and I-O DATA boards based on Cirrus Logic, S3 and Matrox chips are available.
+
 PowerVR PCX1/PCX2 Graphics
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Emulate an **NEC PowerVR PCX1** or **PCX2** add-on 3D accelerator connected to the PCI bus.
 
 The *Configure* button opens a new window with settings specific to the accelerator card, such as the chip type.
+
+Video capture card
+^^^^^^^^^^^^^^^^^^
+
+Emulate a **Brooktree Bt848**, **Bt848A**, **Bt849A** or **Conexant Fusion 878A** video capture and TV tuner card connected to the PCI bus. Only available on machines with PCI slots. Click |clear| to search for cards by name.
+
+The *Configure* button opens a new window with settings specific to the capture card, such as FM radio support.
+
+Video input
+^^^^^^^^^^^
+
+Select what is connected to the video input of an emulated capture card, or of a video card with capture capabilities such as the **3dfx Voodoo3 3500 TV**. These settings are only displayed if any such card is selected above, and can be changed without a hard reset of the emulated machine.
+
+* **Source:** video signal to provide:
+
+  * **Off:** no signal.
+  * **Test pattern:** standard color bars.
+  * **Image:** still image file.
+  * **Local video:** video file, played in a loop.
+  * **Raw YUYV file:** uncompressed video file.
+  * **Network stream:** live video from an HTTP, HTTPS or RTP *Stream URL*.
+
+* **Field standard:** analog television standard of the video signal. Several variants of NTSC, PAL and SECAM are available. Match this with the region configured on the capture software.
+* **RF channel:** television channel through which TV tuners receive the video input, if no TV stations are configured below.
+* **Aspect ratio:** how to fit widescreen content into the 4:3 video frame.
+* **TV stations:** open a window for configuring up to 32 virtual stations for the emulated machine's TV tuners to receive. Each station has a channel, a name and a program, which can be a video file, network stream, still image, test pattern or the video input configured above.
+
+.. note:: The **Local video** and **Network stream** sources require `FFmpeg <https://ffmpeg.org>`_ to be installed on the host system. Its location can be set on the :ref:`Preferences window <usage/preferences:FFmpeg executable>`. See :ref:`settings/sound:FM radio stations` for configuring FM radio reception.
 
 |monitor| Monitor
 -----------------
@@ -110,3 +153,8 @@ Change contrast for monochrome display
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Optimize the contrast of monochrome CGA monitors for 4-color operation. Only applicable when emulating CGA-compatible video hardware with a monochrome monitor selected through the *Configure* button next to the :ref:`settings/display:Video` box.
+
+Disable pixel and line doubling
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Display low resolution video modes at their original size, without the doubling of pixels and lines performed by EGA, VGA and compatible hardware. A 320x200 mode, which such hardware outputs at 640x400, is displayed at 320x200. This is useful for taking original size :ref:`raw screenshots <usage/menubar:Tools>` and for shaders which perform their own scaling.

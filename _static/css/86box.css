@@ -61,7 +61,8 @@ div.admonition > p:nth-child(2) {
 	font-size: inherit;
 }
 .rst-content :not(.bit-table) > .wy-table-responsive > table.docutils td:not(:last-child) > p:only-child > code:only-child,
-.rst-content :not(.bit-table) > .wy-table-responsive > table.docutils tr > td:only-child > p:only-child > code:only-child {
+.rst-content :not(.bit-table) > .wy-table-responsive > table.docutils tr > td:only-child > p:only-child > code:only-child,
+.rst-content table.docutils.literal-table td > p:only-child > code:only-child { /* opt-in for tables with literal values in the last column */
 	font-size: inherit;
 
 	/* Additional tweaks for literal values alone in table cells. */

@@ -15,7 +15,7 @@ SLiRP
 
 SLiRP creates a private network with a virtual router, allowing the emulated machine to reach the host, its network and the Internet; on the other hand, the host and other devices on its network cannot reach the emulated machine, unless :ref:`port forwarding <hardware/network:SLiRP port forwarding>` is configured. This is similar to the **NAT** mode on other emulators and virtualizers.
 
-The virtual router provides automatic IP configuration to the emulated machine through DHCP. If that is not an option, use the following static IP settings, replacing *x* with 2, 3, 4 or 5 for the first, second, third or fourth network card to use SLiRP respectively:
+The virtual router provides automatic IP configuration to the emulated machine through DHCP. If that is not an option, use the following static IP settings, replacing *x* with 2, 3, 4 or 5 for the first, second, third or fourth network card to use SLiRP respectively, or with the next number after any such network cards if using a :ref:`modem <hardware/network:Modem>`:
 
 * **IP address:** 10.0.\ *x*\ .15
 * **Subnet mask:** 255.255.255.0
@@ -29,24 +29,39 @@ The host can be reached through IP address 10.0.\ *x*\ .2, while other devices o
 SLiRP network address
 ^^^^^^^^^^^^^^^^^^^^^
 
-The private network provided by SLiRP can be moved to any /24 IPv4 block by changing its “Subnet” field, the GUI offers a text field that accepts three dotted octets, with the default subnet prefix displayed if no custom subnet is specified.
+The private network provided by SLiRP can be moved to any /24 IPv4 block by changing the *Subnet* box on the :ref:`network settings <settings/network:Options>`. Only the first three octets of the address are specified; the default subnet is used if this box is left blank.
 
-This may be especially of use to reach LAN resources, if the default 10.0.2, 10.0.3, 10.0.4, or 10.0.5 subnets conflict with those used on your home network and you wish to access the resources on said network.
+This is especially useful to reach LAN resources, if the default 10.0.2, 10.0.3, 10.0.4, or 10.0.5 subnets conflict with those used on your home network and you wish to access the resources on said network.
 
-The host addresses within the custom network cannot be changed; for instance, if the network is configured to 192.168.86.0, then the emulated machine's IP will be 192.168.86.15, using the same rules specified in the previous section.
+The host addresses within the custom network cannot be changed; for instance, if the subnet is configured to 192.168.86, then the emulated machine's IP will be 192.168.86.15, using the same rules specified in the previous section.
 
-.. note:: It is **strongly** advised that custom subnets stay within the reserved private-use ranges of IPv4 as specified in `RFC 1981 <https://www.rfc-editor.org/info/rfc1918/>`_.  These subnet ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.  Using subnets outside of these ranges may impact the ability to access Internet resources.
+.. note:: It is **strongly** advised that custom subnets stay within the reserved private-use ranges of IPv4 as specified in `RFC 1918 <https://www.rfc-editor.org/info/rfc1918/>`_.  These subnet ranges are 10.0.0.0/8, 172.16.0.0/12, and 192.168.0.0/16.  Using subnets outside of these ranges may impact the ability to access Internet resources. Loopback (127.x.x) and multicast (224.x.x and above) addresses are not accepted.
 
 SLiRP port forwarding
 ^^^^^^^^^^^^^^^^^^^^^
 
 Port forwarding allows the host system and other devices on its network to access TCP and UDP servers running on the emulated machine.
 
-For each port forward, you must define a protocol type of TCP or UDP, as well as an external port and internal port.  External ports are what non-86Box processes and computers access the resource by, while the internal port is what the guest operating system initiates the connection on.  External ports below 1024 are not bindable on non-Windows operating systems as non-root users.
+Press the *Port Forwarding...* button on the :ref:`network settings <settings/network:Options>` to open the port forwarding window, which allows for adding up to 64 port forwards to each network card. For each port forward, you must define a protocol type of TCP or UDP, as well as an external port and internal port.  External ports are what non-86Box processes and computers access the resource by, while the internal port is what the guest operating system initiates the connection on.  External ports below 1024 are not bindable on non-Windows operating systems as non-root users.
 
 The host system can access forwarded ports through 127.0.0.1 or its own IP address, while other devices on the network can access them through the host's IP address.
 
 .. note:: The emulated machine's IP address must end in .15 (the default IP provided through DHCP) for port forwarding to work.
+
+SLiRP TFTP server
+^^^^^^^^^^^^^^^^^
+
+SLiRP can provide files from a host folder to the emulated machine through a built-in **read-only** TFTP server, for booting an operating system from the network or for transferring files. This server is only available on Ethernet network cards.
+
+* **TFTP folder:** host folder to provide files from. The TFTP server is disabled if this box is left blank.
+* **Boot file:** name of the file to boot from, relative to the TFTP folder. The file is announced through DHCP to network cards with a boot ROM. Leave this box blank if network booting is not required.
+
+The server can be reached through IP address 10.0.\ *x*\ .2, or the equivalent address on a :ref:`custom subnet <hardware/network:SLiRP network address>`.
+
+SLiRP 802.3 framing
+^^^^^^^^^^^^^^^^^^^
+
+Check *Receive IPv4 and ARP as 802.3 LLC/SNAP* to have SLiRP send packets to the emulated machine with IEEE 802.3 LLC/SNAP framing instead of the standard Ethernet II framing. This should only be used for the few operating systems and network drivers which require this kind of framing.
 
 PCap
 ----
@@ -246,26 +261,80 @@ The bridge name specified in the :ref:`network settings <settings/network:Option
 Modem
 -----
 
-The emulated modem can **dial-out** to Telnet servers as a client, receive **dial-in** calls as a server, or connect to a network through SLIP **dial-up**.
+The emulated modem can connect to the Internet through **PPP or SLIP dial-up**, **dial-out** to Telnet servers as a client, or receive **dial-in** calls as a server.
 
-.. important:: The :ref:`hardware/network:Telnet client` and :ref:`hardware/network:SLIP` modes cannot understand **country and area codes**, which are enabled by default on Windows. Check your dialing settings if you always get *no answer* or *no carrier*.
+To use the modem, select the **Standard Hayes-compliant Modem** device on one of the :ref:`serial ports <settings/ports:COM1-4>`. Any standard modem driver can be used on the emulated operating system.
 
-The *Configure* button next to the :ref:`network card selector <settings/network:|network| Adapter 1-4>` provides these settings for a modem:
+.. note:: The modem was previously listed as a network card rather than a serial device. Existing configurations are automatically updated.
 
-* **Serial Port:** port to attach the modem. The port must be :ref:`enabled <settings/ports:COM1-4>` and not in use by a :ref:`mouse <settings/input:Mouse>`, :ref:`tablet <settings/input:Tablet>` or :ref:`other serial device <settings/ports:COM1-4>`.
-* **Baud Rate:** bit rate for communicating with the modem. This has an impact on the reported and actual transfer speeds.
+.. important:: The :ref:`hardware/network:Telnet client`, :ref:`hardware/network:PPP` and :ref:`hardware/network:SLIP` modes cannot understand **country and area codes**, which are enabled by default on Windows. Check your dialing settings if you always get *no answer*, *busy* or *no carrier*.
+
+The *Configure* button next to the serial port device provides these settings for a modem:
+
+* **Serial Plug and Play:** allow for Plug and Play operating systems to automatically detect the modem as one of the selected standard types.
+* **Telephone Tone Region:** country or region for the dial, ringing and busy tones. *Automatic* options follow the 86Box or host system language.
+* **Handshake Modem Standard:** modulation used by the modem, from V.21 (300 bps) to V.92 (56 kbps). This determines the connection speed as well as the handshake sounds. *Automatic* selects a standard according to the serial port's speed.
 * **TCP/IP listening port:** TCP port number used for the :ref:`hardware/network:Telnet server` to receive dial-in connections, or ``0`` to disable dial-in.
-* **Phonebook File:** text file containing a list of phone numbers and the addresses they should connect to. Format is one entry per line (up to 200 entries), with the phone number, followed by a space or tab, followed by the address to connect to.
+* **Phonebook File:** text file containing a list of phone numbers and the addresses they should connect to. Format is one entry per line (up to 256 entries), with the phone number, followed by a space or tab, followed by the address to connect to.
 * **Telnet emulation:** handle Telnet protocol sequences instead of passing them through the modem. If this option is off, then a raw connection is established.
+* **Connection Type:** protocol to use for dial-up networking. **PPP** is the default and recommended option for most operating systems, while **SLIP** and **CSLIP** (with header compression) are available for older software.
+* **Username** / **Password:** credentials required for dial-up networking. If both are left blank, any credentials are accepted.
+* **PPP Compression and Encryption:** *Automatic* accepts any compression and encryption settings requested by the operating system, *Off* disables them, and *Require MPPE* only accepts connections with Microsoft Point-to-Point Encryption.
+* **PPP Multilink Group:** name shared between multiple modems for combining them into a single, faster connection.
+* **PPP Primary** / **Secondary DNS Server:** override the DNS servers provided to the operating system.
+* **PPP Callback:** offer or require a call back from the server to the modem, for testing Microsoft's callback functionality.
+* **Caller ID between emulator instances:** send and receive caller ID information when calling another 86Box machine. Must be enabled on both machines.
+* Other settings are intended for advanced users.
 
-.. note:: Telnet emulation must be **on** for connecting to some Telnet servers which require option negotiation, and **off** for connecting two 86Box machines or other binary applications.
+.. note::
+  * Telnet emulation must be **on** for connecting to some Telnet servers which require option negotiation, and **off** for connecting two 86Box machines or other binary applications.
+  * Dialing and handshake sounds are played through the emulated machine's audio output. These can be disabled through the modem's volume or speaker settings on the emulated operating system, or with the ``ATM0`` command.
+
+PPP
+^^^
+
+Dial number ``0.0.0.0``, ``0000`` or ``000000000000`` (twelve zeros) with the **Connection Type** set to *PPP* to establish a **Point-to-Point Protocol (PPP)** dial-up network connection. This is the standard dial-up connection mode, supported by most operating systems.
+
+The connection uses a private network provided by :ref:`hardware/network:SLiRP`, with IP addresses and DNS servers automatically configured. No network card is required, and :ref:`port forwarding <hardware/network:SLiRP port forwarding>` is not available.
+
+Example configuration for Windows 98
+""""""""""""""""""""""""""""""""""""
+
+1. Open the *Connect to the Internet* desktop shortcut. Depending on your Windows region, this opens either the MSN setup wizard or the Internet Connection Wizard, which will in turn open the modem setup wizard to add a modem.
+2. Check *Don't detect my modem; I will select it from a list* and click *Next*.
+3. Select any of the standard modem types and click *Next*.
+4. Select the serial port to which the modem is connected and click *Next*.
+5. Wait for the modem to install and click *Finish*.
+6. If you're on the MSN setup wizard, click *Lan/Manual* to switch to the proper Internet Connection Wizard.
+7. Select *Connect using my phone line* and click *Next*.
+8. Enter ``0000`` as the phone number and **uncheck** *Dial using the area code and country code*, then click *Next*.
+9. Enter the username and password set on the modem's configuration. If those were not set, leave both boxes **blank** and click *Yes* on both warnings.
+10. Set the connection name (or leave the default alone) and click *Next*.
+11. Skip setting up an e-mail account and click *Next* then *Finish*.
+
+To connect through dial-up, open Internet Explorer and click *Connect* when prompted.
+
+SLIP
+^^^^
+
+Dial the same numbers as :ref:`hardware/network:PPP` above with the **Connection Type** set to *SLIP* or *CSLIP* to establish a **Serial Line Internet Protocol (SLIP)** dial-up network connection. This is a simpler protocol which predates PPP; the dialer software must be compatible with and configured for it.
+
+SLIP does not provide automatic configuration, therefore, the IP and DNS addresses must be set **manually** according to :ref:`the SLiRP rules above <hardware/network:SLiRP>`. If no network cards are using SLiRP, these are 10.0.2.15 for IP and 10.0.2.3 for DNS.
+
+On **Windows 98**, follow the example above for PPP, but on step 8, also click *Advanced...* and perform these changes:
+
+* On the *Connection* tab, set the **connection type** to *SLIP (Serial Line Internet Protocol)* or *C-SLIP (Compressed SLIP)*, according to the modem's configuration.
+* On the *Addresses* tab, set the IP and DNS addresses.
+* Click *OK*.
+
+When the *Terminal Screen* shows up while connecting, enter the username and password if those were set on the modem's configuration, then click *Continue* and the connection will be established.
 
 Telnet client
 ^^^^^^^^^^^^^
 
 Dial the ``address`` (defaults to port 23) or ``address:port`` of a Telnet server as a phone number to connect to it through the modem. Both IP addresses and DNS names are accepted.
 
-For dialer software which does not support entering ``.`` or ``:`` as part of a phone number, an alternative option is specifying a zero-padded IP optionally followed by a port number, such as ``010176001086`` for ``10.176.1.86`` on the default port 23, or ``0101760010864321`` for ``10.176.1.86:4321``.
+For dialer software which does not support entering ``.`` or ``:`` as part of a phone number, alternative options are adding the address to the **Phonebook File** with a phone number of your choice, or specifying a zero-padded IP optionally followed by a port number, such as ``010176001086`` for ``10.176.1.86`` on the default port 23, or ``0101760010864321`` for ``10.176.1.86:4321``.
 
 Telnet server
 ^^^^^^^^^^^^^
@@ -273,33 +342,3 @@ Telnet server
 By setting the modem's **TCP/IP listening port** option, a **dial-in server** is started on that port, allowing a Telnet client or another application to dial into the emulated machine by connecting to the host on the specified port number. The modem rings as soon as a TCP connection is received by the listening server; the server will refuse connections if an incoming or outgoing call is already active, as call waiting is not emulated.
 
 For games and other applications that support dial-in, a connection **between 86Box machines** can be established with this mode, by configuring the first machine to listen as a server, and having the second machine dial into the first one's IP and port.
-
-SLIP
-^^^^
-
-Dial number ``0.0.0.0`` or ``000000000000`` (twelve zeros) to establish a **Serial Line Internet Protocol (SLIP)** dial-up network connection. SLiRP is the only supported network mode when using a modem; other modes are ignored.
-
-.. important:: This is not the standard PPP connection mode typically used by dial-up providers around the world; therefore, dialer software that is compatible with and configured for SLIP must be used.
-
-Example configuration for Windows 98
-""""""""""""""""""""""""""""""""""""
-
-1. Open the *Connect to the Internet* desktop shortcut. Depending on your Windows region, this opens either the MSN setup wizard or the Internet Connection Wizard, which will in turn open the modem setup wizard to add a modem.
-2. Check *Don't detect my modem; I will select it from a list* and click *Next*.
-3. Select any of the standard modem types and click *Next*. The speed does not matter, as the configured baud rate is automatically used.
-4. Select the serial port to which the modem is connected (COM1 by default) and click *Next*.
-5. Wait for the modem to install and click *Finish*.
-6. If you're on the MSN setup wizard, click *Lan/Manual* to switch to the proper Internet Connection Wizard.
-7. Select *Connect using my phone line* and click *Next*.
-8. Enter ``0.0.0.0`` as the phone number and **uncheck** *Dial using the area code and country code*.
-9. Click *Advanced...* and perform these changes:
-
-  * On the *Connection* tab, set the **connection type** to *SLIP (Serial Line Internet Protocol)*.
-  * On the *Addresses* tab, set the IP and DNS addresses **manually** according to :ref:`the SLiRP rules above <hardware/network:SLiRP>`. For the first SLiRP instance, these are 10.0.2.15 for IP and 10.0.2.3 for DNS.
-  * Click *OK* then *Next*.
-
-10. Leave the username and password **blank** and click *Next* then *Yes* on both warnings.
-11. Set the connection name (or leave the default alone) and click *Next*.
-12. Skip setting up an e-mail account and click *Next* then *Finish*.
-
-To connect through dial-up, open Internet Explorer and click *Connect* when prompted. When the *Terminal Screen* shows up, click *Continue* and the connection will be established.

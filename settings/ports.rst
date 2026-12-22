@@ -28,6 +28,7 @@ The dropdown (middle) selects an emulated device to connect to the parallel port
 * **Stereo LPT DAC:** stereo version of the **LPT DAC**, using the *Strobe* pin to select the active output channel.
 * **FTL Sound Adapter:** enhanced version of the **Stereo LPT DAC**, with additional circuitry for Dungeon Master.
 * **SiliconSoft SoundJr:** enhanced version of the **Stereo LPT DAC**, with volume control through the printer control pins.
+* **MSound Stereo:** sound device supported by a few Access Software games, such as *Countdown*, *Links* and *Martian Memorandum*.
 * **AdLib-on-LPT / Creative Music System-on-LPT / Tandy-on-LPT:** sound devices providing standard ISA sound chips through the parallel interface.
 
   * Special drivers are required for games and applications to access these sound chips through the parallel port.
@@ -44,8 +45,13 @@ The dropdown (middle) selects an emulated device to connect to the parallel port
 
     * *EX-1000* (in order): EPSON EX-1000, EX-800, FX-286, FX-185, FX-85, JX-80, FX-100+, FX-80+, FX-100, FX-80, HS-80, MX-100 Type III, MX-82 F/T Type III, MX-80 F/T Type III, MX-80 Type III, MX-100, MX-82, MX-80 F/T Type II, MX-80 Type II, MX-80
     * *ESC/P 2*: EPSON LQ-2500
+    * *ESC/P (Japanese)*: use for Japanese operating systems and applications
 
   * If the emulation speed decreases drastically during printing, disable ECP/EPP mode in the emulated machine's BIOS setup.
+
+* **NEC PC-PR201 Printer:** dot-matrix printer for the NEC PC-98 series.
+
+  * Printed pages are saved as .png files in the ``printer`` subdirectory found in the emulated machine's directory.
 
 * **Generic PostScript Printer:** PostScript-compatible printer with PDF output.
 
@@ -65,6 +71,10 @@ The dropdown (middle) selects an emulated device to connect to the parallel port
     * *HP-RTL* (Raster Transfer Language): a subset of PCL;
     * *PCL 6* (PXL): introduced in 1995.
 
+* **Micro Solutions BackPack floppy drive:** external floppy disk controller.
+
+  * Drives connected to this controller are configured as :ref:`additional floppy drives <settings/floppycdrom:|floppy_tab| Floppy drives>`, starting with drive 5 if the emulated machine has a single floppy controller.
+
 * **Named Pipe:** create or connect to a named pipe on the host system.
 
   * The same options as the :ref:`Named Pipe serial device <pipe>` apply here, with an added option for the parallel cable type.
@@ -82,15 +92,27 @@ The dropdown (middle) selects an emulated device to connect to the parallel port
 
   * Different wirings can be selected through the *Configure* button.
 
-The *Configure* button (right) opens a new window with settings specific to the selected device, such as the output file format for printers. All devices can be attached and some can be removed or configured without a hard reset of the emulated machine, as long as the port is not claimed by a :ref:`PLIP network device <settings/network:Adapter>`, :ref:`CD-ROM drive <settings/floppycdrom:|cdrom| CD-ROM drives>` or :ref:`removable disk drive <settings/removable:|mo| |rdisk_tab| |tape| MO / Removable disk / Tape drives>`.
+The *Configure* button (right) opens a new window with settings specific to the selected device, such as the output file format for printers. All devices can be attached and some can be removed or configured without a hard reset of the emulated machine, as long as the port is not claimed by a :ref:`PLIP network device <settings/network:Adapter>`, :doc:`hard disk <hdd>`, :ref:`CD-ROM drive <settings/floppycdrom:|cdrom| CD-ROM drives>` or :ref:`removable disk drive <settings/removable:|mo| |rdisk_tab| |tape| |md| MO / Removable disk / Tape / MD DATA drives>`.
 
 |serial_ports| Serial ports
 ---------------------------
 
+Serial card
+^^^^^^^^^^^
+
+Serial card to emulate for providing any serial ports not present on the machine's motherboard. Only cards supported by the machine's expansion buses will be listed. The following cards are supported:
+
+* **None:** provide the additional ports through a generic card, with an UART type matching the emulated machine.
+* **IBM PC** and **IBM PC/AT** serial cards with a 8250 or 16450 UART.
+* **Generic ISA Serial Adapter (NS16550A)** with a FIFO-equipped UART for faster and more reliable communication on supported operating systems and applications.
+* **NEC PC-9861K** for the PC-98 series, which provides the COM2 and COM3 ports. These ports are not available on PC-98 machines without this card.
+
+The *Configure* button opens a new window with settings specific to the selected card.
+
 COM1-4
 ^^^^^^
 
-The check box (left) enables emulation of the corresponding serial port. Any ports not provided by the machine's motherboard will be emulated as generic ISA or VLB serial cards.
+The check box (left) enables emulation of the corresponding serial port. Any ports not provided by the machine's motherboard will be provided by the :ref:`serial card selected above <settings/ports:Serial card>`.
 
 The dropdown (middle) selects an emulated device to connect to the serial port. Click |clear| to search for devices by name. The following devices are supported:
 
@@ -98,6 +120,10 @@ The dropdown (middle) selects an emulated device to connect to the serial port. 
 * **Serial Passthrough:** connect to a serial port on the host system.
 
   * The host port's parameters (baud rate, parity, data bits and stop bits) are automatically configured to match the emulated port's parameters, unlike in previous 86Box versions which required manual configuration in the passthrough settings.
+
+* **Standard Hayes-compliant Modem:** connect to the Internet through PPP or SLIP dial-up, to Telnet servers or to another emulated machine.
+
+  * See :ref:`hardware/network:Modem` for usage instructions and descriptions of the settings available through the *Configure* button.
 
   .. _pipe:
 
@@ -153,11 +179,16 @@ The dropdown (middle) selects an emulated device to connect to the serial port. 
 
 * **Loopback Plug:** a serial plug with pins wired together in a null-modem configuration, for use with diagnostic software.
 * **FujiNet (BoIP):** connect to a `FujiNet <https://fujinet.online/>`_ Bus-over-IP TCP server.
+* **RS-MIDI Sound Module:** output MIDI music to the device selected on the :ref:`Sound page <settings/sound:MIDI Out Device>`, emulating a Roland or Yamaha sound module connected directly to the serial port.
 
-The *Configure* button (right) opens a new window with settings specific to the selected device, such as the host serial port to use for passthrough. All devices can be attached, removed or configured without a hard reset of the emulated machine, as long as the port is not claimed by a :ref:`mouse <settings/input:Mouse>`, :ref:`tablet <settings/input:Tablet>` or :ref:`modem <settings/network:Adapter>`.
+  * *Computer interface* determines the serial bit rate accepted by the module, corresponding to the *PC-1* and *PC-2* switch settings on real modules. The *Any bit rate* option is recommended.
+
+The *Configure* button (right) opens a new window with settings specific to the selected device, such as the host serial port to use for passthrough. All devices can be attached, removed or configured without a hard reset of the emulated machine, as long as the port is not claimed by a :ref:`mouse <settings/input:Mouse>` or :ref:`tablet <settings/input:Tablet>`.
 
 |ports| USB
 -----------
+
+.. note:: This tab is only for devices which are permanently part of the machine's configuration. **USB flash drives** do not have to be configured here; they can be plugged and unplugged at any time through the :ref:`status bar <usage/statusbar:|usb_port| USB ports>` or :ref:`Media menu <usage/menubar:Media>`, which also allows for unplugging any other USB devices and moving them between ports.
 
 Card
 ^^^^
@@ -169,7 +200,7 @@ USB host controller card to emulate for adding USB ports. Only cards supported b
 Hub
 ^^^
 
-USB hub to emulate for adding more USB ports to an existing controller.
+USB hub to emulate for adding more USB ports to an existing controller. The hub itself takes up one of the controller's ports.
 
 Mass storage
 ^^^^^^^^^^^^

@@ -31,15 +31,21 @@ The *Configure* button opens a new window with settings specific to the selected
 
 .. note::
   * On most Ethernet cards, the MAC address is partially configurable and always prefixed by an `Organizationally Unique Identifier <https://en.wikipedia.org/wiki/Organizationally_unique_identifier>`_ belonging to the card's manufacturer, such as ``00:E0:4C`` for Realtek; while on some generic cards, the full MAC is configurable.
+  * The **PCap** mode requires an *Interface* to be selected; the network card is not usable if it is set to *None*.
   * The **[LPT]** network adapters require a parallel port (LPT1 by default) not in use by :ref:`other parallel devices <settings/ports:LPT1-4>`; PLIP no longer requires the separate PLIP parallel device from previous 86Box versions.
   * The PLIP adapter is compatible with the DOS ``plip.com`` packet driver and the Linux ``plip`` driver; it is not compatible with the Windows Direct Cable Connection feature or any other parallel port networking implementations.
-  * Settings for the **[COM] Standard Hayes-compliant Modem** are described on :ref:`Networking <hardware/network:Modem>`.
+  * The **modem** is now a serial port device, which can be selected on the :ref:`Ports page <settings/ports:COM1-4>`. Any modems configured as a network adapter on previous 86Box versions are automatically moved to their respective serial ports.
+  * **PC Card** network adapters are configured through the :ref:`Other peripherals page <settings/peripherals:|pcmcia| PCMCIA>`.
 
 Options
 ^^^^^^^
 
 Settings for the network emulation mode selected above. Only settings relevant to the selected mode will be shown.
 
+* **Receive IPv4 and ARP as 802.3 LLC/SNAP:** use IEEE 802.3 framing for packets received through **SLiRP** mode. See :ref:`hardware/network:SLiRP 802.3 framing` for more information.
+* **Subnet:** private network address to use in **SLiRP** mode. See :ref:`hardware/network:SLiRP network address` for more information.
+* **Port Forwarding...:** open a window for configuring port forwarding in **SLiRP** mode. See :ref:`hardware/network:SLiRP port forwarding` for more information.
+* **TFTP folder** / **Boot file:** provide files for network booting and other purposes through a TFTP server in **SLiRP** mode. See :ref:`hardware/network:SLiRP TFTP server` for more information.
 * **Interface:** host network adapter to use in **PCap** mode.
 * **VDE Socket:** virtual switch socket path to use in **VDE** mode. See the :ref:`VDE setup guide <hardware/network:VDE>` for more information.
 * **TAP Bridge Device:** virtual bridge name to use in **TAP** mode. See :ref:`hardware/network:TAP` for more information.

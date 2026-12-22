@@ -217,7 +217,7 @@ Building 86Box can generally be condensed to the following steps:
 
    Presets are specified at this point by using the ``--preset`` option.
 
-   Other options can be specified using the ``-D`` option, e.g. ``-D NEW_DYNAREC=ON`` enables the new dynamic recompiler. See ``CMakeLists.txt`` in the root of the repository for the full list of available options.
+   Other options can be specified using the ``-D`` option, e.g. ``-D VNC=ON`` enables the VNC renderer. See ``CMakeLists.txt`` in the root of the repository for the full list of available options.
 
 2. Build the project itself. This can be done by changing to the chosen build directory and invoking the chosen build system, or you can use the following universal CMake command:
 

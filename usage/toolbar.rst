@@ -7,26 +7,26 @@ The toolbar located at the top of the 86Box window (right below the :doc:`menu b
 |pause| |run| Pause/resume execution
 ------------------------------------
 
-Pause emulation of the machine. Press again to resume emulation. You can alternatively press :kbd:`Ctrl`\ +\ :kbd:`Alt`\ +\ :kbd:`F1` (:ref:`customizable <usage/preferences:|key_bindings| Key bindings>`) to pause or resume emulation.
+Pause emulation of the machine. Press again to resume emulation. You can alternatively press :kbd:`Ctrl`\ +\ :kbd:`Shift`\ +\ :kbd:`P` (:ref:`customizable <usage/preferences:|key_bindings| Key bindings>`) to pause or resume emulation.
 
 .. note:: Emulation is automatically paused when the emulated machine enters **ACPI sleep mode**.
 
 |fast_forward| Fast forward
 ---------------------------
 
-Run the emulated machine at the highest speed your host system can handle. Press again to return to normal speed. You can alternatively press :kbd:`Ctrl`\ +\ :kbd:`Alt`\ +\ :kbd:`F` (:ref:`customizable <usage/preferences:|key_bindings| Key bindings>`) to control this option.
+Run the emulated machine at the highest speed your host system can handle. Press again to return to normal speed. You can alternatively press :kbd:`Ctrl`\ +\ :kbd:`Shift`\ +\ :kbd:`F` (:ref:`customizable <usage/preferences:|key_bindings| Key bindings>`) to control this option.
 
 .. note:: When fast forwarding, all emulated audio is automatically **muted** to prevent distortion.
 
 |hard_reset| Hard reset
 -----------------------
 
-Force a reset of the emulated machine. Requires confirmation, which can be disabled by checking the *Don't show this message again* box. You can alternatively press :kbd:`Ctrl`\ +\ :kbd:`Alt`\ +\ :kbd:`F12` (:ref:`customizable <usage/preferences:|key_bindings| Key bindings>`) to hard reset.
+Force a reset of the emulated machine. Requires confirmation, which can be disabled by checking the *Don't show this message again* box. You can alternatively press :kbd:`Ctrl`\ +\ :kbd:`Shift`\ +\ :kbd:`F12` (:ref:`customizable <usage/preferences:|key_bindings| Key bindings>`) to hard reset.
 
 |acpi_shutdown| ACPI shutdown
 -----------------------------
 
-Send a power button press to the emulated machine. Only available on machines with ACPI soft power off support.
+Send a power button press to the emulated machine. Only available on machines with ACPI soft power off support, or as a *Suspend* button on the IBM PC Convertible. Other machines can only be powered off by exiting 86Box.
 
 |send_cad| |send_cae| Press Ctrl+Alt+Del/Ctrl+Alt+Esc
 -----------------------------------------------------
@@ -49,5 +49,5 @@ Status area
 The right hand side of the toolbar displays status information, such as:
 
 * **Emulation speed** in percentage. If this number stays consistently below 100%, your host system is not keeping up with emulating the configured hardware.
-* **Mouse state** (captured or released) if a :ref:`mouse <settings/input:Mouse>` is enabled.
+* **Input capture state** (captured or released), along with the keyboard shortcut and mouse button which can be used to release the mouse. The mouse button depends on the :ref:`emulated mouse <settings/input:Mouse>`.
 * **Pause indicator** if emulation is paused.

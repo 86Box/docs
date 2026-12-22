@@ -4,7 +4,7 @@ VM manager
 Opening 86Box will start the **virtual machine manager**, which allows for creating, managing, starting and controlling multiple emulated machine configurations.
 
 .. note::
-  * This manager is currently a preview, with a limited feature set expanding upon the previous standalone `86Box Manager <https://github.com/86Box/86BoxManager>`_ app. Other managers with more features can still be used.
+  * Other manager apps (with more features than the built-in manager) can also be used.
   * Running 86Box directly no longer creates or starts an emulated machine in the current folder like on previous versions. The ``-P``/``--vmpath`` command line option can be used to start a machine directly instead.
   * The manager can be fully disabled (restoring the behavior of previous 86Box versions when launched without specifying a virtual machine path on the command line) by adding ``vmm_disabled = 1`` to the global configuration file, which is stored at one of the following locations based on the platform:
 
@@ -27,12 +27,12 @@ The following options are available by **right-clicking** a machine:
 * **Change display name:** change the name by which the machine is identified on the manager and 86Box window. Changing this will not rename the machine's folder.
 * **Set icon:** change the icon displayed next to the machine on the list.
 
-  * Select an icon from the preset list, or click **Reset** to restore the default icon.
+  * Select an icon from the preset list, check *Use a custom icon* to select an image file, or click **Reset** to restore the default icon.
 
 * **Clone:** make a copy of the machine.
 * **Kill:** forcibly terminate the machine's 86Box process if one is running.
 * **Wipe NVRAM:** clear the machine's CMOS non-volatile memory. On models with Flash ROM, the original BIOS is also reflashed.
-* **Delete:** delete the machine, along with **everything** stored within its directory.
+* **Delete:** delete the machine, along with **everything** stored within its directory. The machine is sent to the host operating system's Recycle Bin or Trash if the :ref:`corresponding option <usage/preferences:Delete virtual machines to Recycle Bin>` is enabled.
 * **Open folder:** open the directory where the machine's configuration file is stored.
 * **Open printer tray**: open the directory where documents printed by the machine's :ref:`emulated printers <settings/ports:LPT1-4>` are saved.
 * **Open screenshots folder**: open the directory where screenshots of the machine are saved.
@@ -79,13 +79,8 @@ View
 Tools
 ^^^^^
 
-.. _preferences:
-
-* **Preferences:** open the *Preferences* window, which provides the following options:
-
-  
-
-* **Check for updates:** check for and download any available 86Box version update.
+* **Preferences:** open the :doc:`Preferences <preferences>` window to configure options related to 86Box as a whole.
+* **Check for updates:** check for a new 86Box version update and download it.
 
 Help
 ^^^^

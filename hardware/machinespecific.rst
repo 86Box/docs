@@ -39,7 +39,7 @@ This |page| contains important notes related to specific machine models emulated
 
 .. rubric:: GRiD GRiDcase 1520
 
-* The BIOS is locked to specific Conner IDE hard disk models. Any hard disks must be set to the **Conner CP3024**, **CP3044** or **CP3104** :ref:`model profiles <settings/hdd:Model / Audio>`.
+* The BIOS is locked to specific Conner IDE hard disk models. Any hard disks must be set to the **Conner CP3024**, **CP3044** or **CP3104** :ref:`model profiles <settings/hdd:Model and audio>`.
 * The Yamaha V6366 video chip is not emulated by 86Box. An **IBM CGA** set to amber monochrome mode (through the :ref:`Configure button <settings/display:Video>`) is recommended as an approximation.
 
 i386SX
@@ -79,7 +79,7 @@ Socket 7
 
 * While the northbridge depends on the selected CPU card, the southbridge always remains the Intel PIIX3, as it is located on the baseboard.
 * The real CPU cards support dual CPUs. As 86Box does not emulate multiprocessing, only a single CPU will be present.
-* Due to a lack of I/O APIC emulation at the moment, 86Box will patch the MultiProcessor Specification tables out of RAM during boot, so that operating systems will not hang or exhibit other erratic behavior due to the missing I/O APIC.
+* The **C-PKND** card lacks I/O APIC emulation at the moment. 86Box will patch the MultiProcessor Specification tables out of RAM during boot, so that operating systems will not hang or exhibit other erratic behavior due to the missing I/O APIC.
 
 .. rubric:: AwardBIOS v6.00PG Beta Evaluation Board
 
@@ -167,7 +167,7 @@ Slot 2
 
 .. rubric:: Acer M21A
 
-* ECC is needed to be enabled to avoid RAM Parity Error in BIOS.
+* :ref:`ECC <settings/machine:ECC>` must be enabled to avoid a *RAM Parity Error* in the BIOS.
 
 .. rubric:: Gigabyte GA-6GXU
 
@@ -213,6 +213,16 @@ Miscellaneous
 
 * This machine loads the AMIBIOS 8 ROM from Virtual PC 2007 on 86Box. It does not use the virtualization engine or any other components from Virtual PC.
 * Virtual PC's special 8 MB video card, WDM sound card and Guest Additions are not emulated by 86Box.
+
+.. _pc98:
+.. rubric:: NEC PC-98 series
+
+* **Not IBM PC compatible:** requires operating systems and applications specifically made for the PC-98.
+* Expansion cards use the C-BUS instead of ISA. The standalone MPU-401 option on the :ref:`Sound page <settings/sound:Standalone MPU-401>` corresponds to a Roland MPU-PC98 card.
+* The on-board video cannot be replaced. A graphics accelerator can be added through the :ref:`settings/display:PC-98 Window Accelerator Board` option.
+* On models with a setup menu, use the *Hard reset into Setup* option on the :ref:`Action menu <usage/menubar:Action>` to enter it.
+* 3.5" floppy drives must be set to the :ref:`3.5" 1.44M/1.25M 300/360 RPM <settings/floppycdrom:|floppy_tab| Floppy drives>` type.
+* A single parallel port (LPT1) is available. The COM2 and COM3 serial ports require the :ref:`NEC PC-9861K serial card <settings/ports:Serial card>`.
 
 ----
 

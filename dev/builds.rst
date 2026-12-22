@@ -10,22 +10,20 @@ Variants
 
 86Box builds are available in a number of variants. The experimental builds page will automatically detect the recommended variant for the system you're viewing it on, but if you're downloading builds for a different system or directly through Jenkins, use the guide below to select a variant:
 
-* The **Old Recompiler** is recommended. The **New Recompiler** is in beta; you may experience bugs and performance loss with it.
-
-  * The Old Recompiler is not available for the ARM architecture. You must select the New Recompiler for running 86Box on ARM Linux systems.
-
 * On **Windows**, select **x64** or **ARM** according to your system's architecture.
 
 * On **Linux**, select **x64** or **ARM** according to your system's architecture.
 
 * On **macOS**, **Universal** supports both Intel and Apple Silicon Macs.
 
-  * The New Recompiler is always used on Apple Silicon due to its ARM architecture, even if the Old Recompiler is selected.
-
 Discontinued variants
 ^^^^^^^^^^^^^^^^^^^^^
 
 The following variants are no longer built by Jenkins and can only be :doc:`compiled from source <buildguide>` where applicable:
+
+* **Old Recompiler** variants as of October 2026.
+
+  * The Old Recompiler was removed and the New Recompiler is now used across all architectures.
 
 * 32-bit architectures (**x86** and **ARM32**) as of September 3rd 2024.
 

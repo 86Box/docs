@@ -27,9 +27,9 @@ Once you've selected the hardware components you wish to emulate, you need to ma
 
 .. rubric:: Step 5: Mount some images
 
-Now that you've configured everything, you're ready to run some software in your emulated machine. Maybe you want to install an operating system or play a booter game. In any case, you'll have to mount some virtual media to get going. You can do this with the icons in the :doc:`status bar <statusbar>`. Icons representing removable media appear semi-transparent when their associated drive is empty, and fully opaque when media is inserted.
+Now that you've configured everything, you're ready to run some software in your emulated machine. Maybe you want to install an operating system or play a booter game. In any case, you'll have to mount some virtual media to get going. You can do this with the icons in the :doc:`status bar <statusbar>` or through the :ref:`Media menu <usage/menubar:Media>`. Icons representing removable media appear semi-transparent when their associated drive is empty, and fully opaque when media is inserted.
 
-When you want to eject virtual media, click on the particular icon again and select *Eject* (for floppy and removable disks) or *Empty* (for CD-ROMs). The icon becomes semi-transparent again.
+When you want to eject virtual media, click on the particular icon again and select *Eject*. The icon becomes semi-transparent again.
 
 .. rubric:: Step 6: Mouse and keyboard interaction
 
@@ -37,7 +37,7 @@ Now you're ready to do some stuff inside the emulated machine. Keyboard input is
 
 Mouse input has to be manually "captured" and "released". To capture the mouse in the emulated mahine, simply click inside the renderer area. Your host mouse cursor will disappear and your mouse movement and clicks will be redirected into the emulated machine. Now you can use the mouse inside the emulated machine - if the software and hardware configuration supports it, of course.
 
-To release the mouse, press :kbd:`Ctrl`\ +\ :kbd:`Shift`\ +\ :kbd:`G` simultaneously. You can also use the middle mouse button for this if the emulated mouse only has two buttons.
+To release the mouse, press :kbd:`Ctrl`\ +\ :kbd:`Shift`\ +\ :kbd:`G` simultaneously. You can also use the middle mouse button for this if the emulated mouse only has two buttons, or a side button if it has three or four and your real mouse has those buttons.
 
 .. rubric:: Step 7: What now?
 
