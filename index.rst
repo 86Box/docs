@@ -58,6 +58,7 @@ to retro computing and, of course, 86Box. We look forward to hearing from you!
    hardware/diskimages
    hardware/ideterqua
    hardware/network
+   hardware/eisa
    hardware/isabugger
    hardware/externalopl
 
