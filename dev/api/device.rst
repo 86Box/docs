@@ -23,7 +23,7 @@ The **device** is the main unit of emulated components in 86Box. Each device is 
       * ``DEVICE_SIDECAR``: IBM PCjr sidecar;
       * ``DEVICE_ISA``: 8-bit ISA;
       * ``DEVICE_ISA16``: 16-bit ISA;
-      * ``DEVICE_EISA``: EISA (reserved for future use);
+      * ``DEVICE_EISA``: EISA;
       * ``DEVICE_VLB``: VESA Local Bus;
       * ``DEVICE_OLB``: OPTi Local Bus;
       * ``DEVICE_AT32``: Mylex AT32 local bus;
