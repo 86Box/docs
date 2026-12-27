@@ -1,3 +1,14 @@
+/* Keep pixel art icons (including list bullets) sharp on high resolution displays.
+   Regular images can be told apart by having a path as their alt text. */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+	.rst-content img, .rst-content li {
+		image-rendering: pixelated;
+	}
+	.rst-content img[alt*="/"] {
+		image-rendering: auto;
+	}
+}
+
 /* Give some spacing to icons in headings. */
 h1 > img,
 h2 > img {
