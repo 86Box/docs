@@ -44,7 +44,7 @@ Settings for the network emulation mode selected above. Only settings relevant t
 
 * **Receive IPv4 and ARP as 802.3 LLC/SNAP:** use IEEE 802.3 framing for packets received through **SLiRP** mode. See :ref:`hardware/network:SLiRP 802.3 framing` for more information.
 * **Subnet:** private network address to use in **SLiRP** mode. See :ref:`hardware/network:SLiRP network address` for more information.
-* **Port Forwarding...:** open a window for configuring port forwarding in **SLiRP** mode. See :ref:`hardware/network:SLiRP port forwarding` for more information.
+* **Port Forwarding:** open a window for configuring port forwarding in **SLiRP** mode. See :ref:`hardware/network:SLiRP port forwarding` for more information.
 * **TFTP folder** / **Boot file:** provide files for network booting and other purposes through a TFTP server in **SLiRP** mode. See :ref:`hardware/network:SLiRP TFTP server` for more information.
 * **Interface:** host network adapter to use in **PCap** mode.
 * **VDE Socket:** virtual switch socket path to use in **VDE** mode. See the :ref:`VDE setup guide <hardware/network:VDE>` for more information.

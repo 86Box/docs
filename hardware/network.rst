@@ -273,7 +273,7 @@ The *Configure* button next to the serial port device provides these settings fo
 
 * **Serial Plug and Play:** allow for Plug and Play operating systems to automatically detect the modem as one of the selected standard types.
 * **Telephone Tone Region:** country or region for the dial, ringing and busy tones. *Automatic* options follow the 86Box or host system language.
-* **Handshake Modem Standard:** modulation used by the modem, from V.21 (300 bps) to V.92 (56 kbps). This determines the connection speed as well as the handshake sounds. *Automatic* selects a standard according to the serial port's speed.
+* **Handshake Modem Standard:** modulation used by the modem, from V.21 (300 bps) to V.92 (56 kbps). This determines the connection speed as well as the handshake sounds. *Automatic* selects a standard according to the serial port's speed. Sounds are provided by a modified `v90modem <https://github.com/cryan209/v90modem>`_ library.
 * **TCP/IP listening port:** TCP port number used for the :ref:`hardware/network:Telnet server` to receive dial-in connections, or ``0`` to disable dial-in.
 * **Phonebook File:** text file containing a list of phone numbers and the addresses they should connect to. Format is one entry per line (up to 256 entries), with the phone number, followed by a space or tab, followed by the address to connect to.
 * **Telnet emulation:** handle Telnet protocol sequences instead of passing them through the modem. If this option is off, then a raw connection is established.
