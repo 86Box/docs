@@ -4,7 +4,7 @@ Automation socket
 The automation socket lets an external program, such as a test harness, a script or an AI agent, control an emulated machine. It can:
 
 * hold the machine and advance it by an exact amount of emulated time;
-* inject keyboard and mouse input;
+* inject keyboard, mouse and joystick input;
 * read the screen, memory and CPU registers;
 * change floppy and CD images, reset the machine, record frames, and quit.
 

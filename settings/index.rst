@@ -41,6 +41,9 @@ Changing most settings requires a hard reset of the emulated machine. If any cha
     div.toctree-wrapper li:has(a[href^="removable"]) {
       list-style: url('../_images/other_removable_devices_small.png');
     }
+    div.toctree-wrapper li:has(a[href^="pcmcia"]) {
+      list-style: url('../_images/pcmcia_small.png');
+    }
     div.toctree-wrapper li:has(a[href^="peripherals"]) {
       list-style: url('../_images/other_peripherals_small.png');
     }
@@ -60,4 +63,5 @@ Changing most settings requires a hard reset of the emulated machine. If any cha
    hdd
    floppycdrom
    removable
+   pcmcia
    peripherals

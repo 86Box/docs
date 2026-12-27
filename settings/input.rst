@@ -61,15 +61,19 @@ Emulate one or more game controller(s), connected to the game port or :ref:`USB 
 * **Microsoft SideWinder Pad:** up to four gamepads, each with 10 buttons and a directional pad. Not compatible with standard game port joysticks; requires a driver in the emulated operating system.
 * **Thrustmaster Flight Control System:** flight controller with four buttons, two or three axes and a POV hat.
 * **Digital** game port controllers from **Creative**, **Gravis** and **Logitech**. Not compatible with standard game port joysticks; most require a driver in the emulated operating system.
-* **USB** gamepads, joysticks and a driving wheel, both generic and from specific manufacturers. Requires a machine with USB support or a :ref:`USB controller card <settings/ports:Card>`.
+* **USB** gamepads, joysticks and a driving wheel, both generic and from specific manufacturers. Up to four controllers of the same type are supported. Requires a machine with USB support or a :ref:`USB controller card <settings/ports:Card>`.
 
 .. note:: A **generic game port card** is emulated if the machine has no game ports (either built-in or as part of a sound card) to accomodate the selected controller. This generic card uses the default I/O ports 200-207h, configurable through ISA Plug and Play on supported machines. On IBM PCjr and PS/1 machines, the card uses port 201h only.
 
 Joystick 1-4...
 ---------------
 
-Configure the mappings for each emulated controller. The *Device* box lists all game controllers connected to the host, while the other boxes allow you to map each axis or button of the emulated controller to the host controller.
+Configure the mappings for each emulated controller. The *Device* box lists all game controllers connected to the host, while the other boxes allow you to map each axis, button or hat of the emulated controller to the host controller.
+
+* Select *None* to leave an axis, button or hat unmapped.
+* **Buttons** can also be mapped to the host controller's triggers, which must be pulled most of the way to press the emulated button.
+* **Axes** can also be mapped to *Triggers (combined)*, which merges both triggers into a single axis centered at rest, as expected by some driving games. This option is only listed if the triggers can be identified on the host controller.
 
 If you're not sure as to what axis or button numbers map to which sticks and buttons on the host controller, use the *Test* feature of Windows' *Game Controllers* control panel (``joy.cpl``) or another controller testing utility for your platform.
 
-.. note:: On Windows hosts, **XInput controllers** (such as Xbox gamepads) are now natively supported, with the left and right triggers acting as separate axes. Controllers can also be connected and disconnected while the emulated machine is running.
+.. note:: On Windows hosts, **XInput controllers** (such as Xbox gamepads) are now natively supported, with the left and right triggers acting as separate axes; use *Triggers (combined)* to restore the previous single axis. Controllers can also be connected and disconnected while the emulated machine is running.

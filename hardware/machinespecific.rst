@@ -26,6 +26,22 @@ This |page| contains important notes related to specific machine models emulated
 
   * Those limits apply to on-board RAM; more can be added through :ref:`ISA memory expansion <settings/peripherals:|isa_memory| ISA/MCA Memory Expansion>` cards.
 
+8086
+----
+
+.. _m24:
+.. rubric:: Olivetti M24
+
+* An 83-key keyboard with the IBM PC layout is emulated by default. The 102-key Deluxe keyboard, which has the Olivetti layout and :ref:`special keys <hardware/keyboard:Olivetti>`, can be selected through the machine's :ref:`Configure button <settings/machine:Machine type / Machine>`.
+* The mouse connected to the keyboard is emulated with two buttons by default. A three-button mouse can be selected through the :ref:`Configure button <settings/input:Mouse>` next to the mouse's *Internal device* option.
+
+.. _ec1834:
+.. rubric:: Robotron EC 1834
+
+* **Not fully IBM PC compatible:** this machine is similar to the IBM XT, but uses different hardware for its video, floppy, keyboard, DMA and serial interfaces. Some software which accesses those directly may not work.
+* The serial ports require the :ref:`Robotron ASK serial card <settings/ports:Serial card>`, which is not compatible with the serial ports of other machines and requires software made for it.
+* A second memory expansion can be added through an :ref:`ISA memory expansion <settings/peripherals:|isa_memory| ISA/MCA Memory Expansion>` card. It takes up the same addresses as the first expansion, which the software can switch between.
+
 80286
 -----
 
@@ -222,6 +238,8 @@ Miscellaneous
 * The on-board video cannot be replaced. A graphics accelerator can be added through the :ref:`settings/display:PC-98 Window Accelerator Board` option.
 * On models with a setup menu, use the *Hard reset into Setup* option on the :ref:`Action menu <usage/menubar:Action>` to enter it.
 * 3.5" floppy drives must be set to the :ref:`3.5" 1.44M/1.25M 300/360 RPM <settings/floppycdrom:|floppy_tab| Floppy drives>` type.
+* On the **PC-9801VX**, drives 3 and 4 are external drives which only support 1.2 MB and 1.25 MB disks. They must be set to the *5.25" 1.2M* or *3.5" 1.44M/1.25M 300/360 RPM* types.
+* On the **PC-9801DA**, the front panel's CPU mode switch can be set through the machine's :ref:`Configure button <settings/machine:Machine type / Machine>`. The *V (V30)* mode slows down the processor and disables extended memory for compatibility with older software; the selected processor is still used, as the V30 is not emulated on this machine.
 * A single parallel port (LPT1) is available. The COM2 and COM3 serial ports require the :ref:`NEC PC-9861K serial card <settings/ports:Serial card>`.
 
 ----

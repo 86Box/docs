@@ -26,6 +26,7 @@ mount the same writable utility image in multiple running machines.
 The following combination was checked on each machine:
 
 .. list-table:: Example configuration
+   :class: literal-table
    :header-rows: 1
    :widths: 30 35 35
 

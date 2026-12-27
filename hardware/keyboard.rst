@@ -68,7 +68,7 @@ Passthrough of Microsoft multimedia function keys such as :kbd:`Volume Up` and 
 Olivetti
 ^^^^^^^^
 
-The Olivetti M series special keys are mapped as such:
+The Olivetti M series special keys are mapped as such. On the :ref:`Olivetti M24 <m24>`, these are only available if the 102-key keyboard is selected.
 
 .. list-table::
   :header-rows: 1
@@ -141,6 +141,8 @@ The Toshiba T1000 series function keys can be accessed by holding Right Alt or R
 
   * - Show/hide pop-up window (T1200)
     - Print Screen
+
+On the T3100e, hold Right Alt or Right Ctrl while the machine is starting up to enter the BIOS setup.
 
 Cobalt
 ^^^^^^

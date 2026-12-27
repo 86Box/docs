@@ -40,7 +40,7 @@ The dropdown (middle) selects an emulated device to connect to the parallel port
 * **Generic ESC/P 2 Dot-Matrix:** EPSON ESC/P 2-compatible printer.
 
   * Printed pages are saved as .png files in the ``printer`` subdirectory found in the emulated machine's directory.
-  * The printer type, paper size and print quality (draft quality uses a dot-matrix font and letter quality uses TrueType fonts) can be configured through the *Configure* button.
+  * The printer type, paper size and print quality (draft quality uses the dot-matrix font selected by *Draft font* while letter quality uses TrueType fonts) can be configured through the *Configure* button.
   * Use these printer drivers according to the selected printer type for best results:
 
     * *EX-1000* (in order): EPSON EX-1000, EX-800, FX-286, FX-185, FX-85, JX-80, FX-100+, FX-80+, FX-100, FX-80, HS-80, MX-100 Type III, MX-82 F/T Type III, MX-80 F/T Type III, MX-80 Type III, MX-100, MX-82, MX-80 F/T Type II, MX-80 Type II, MX-80
@@ -102,17 +102,22 @@ Serial card
 
 Serial card to emulate for providing any serial ports not present on the machine's motherboard. Only cards supported by the machine's expansion buses will be listed. The following cards are supported:
 
-* **None:** provide the additional ports through a generic card, with an UART type matching the emulated machine.
+* **None:** only provide the serial ports present on the machine's motherboard, if any.
 * **IBM PC** and **IBM PC/AT** serial cards with a 8250 or 16450 UART.
+
+  * One of these cards is selected by default if **COM1 or COM2** is missing from the motherboard, on machines which can use them: **IBM PC/AT** on 286 and newer machines, or **IBM PC** on older ones.
+  * This also applies to existing machines from previous 86Box versions, if any port which is missing from the motherboard was enabled.
+
 * **Generic ISA Serial Adapter (NS16550A)** with a FIFO-equipped UART for faster and more reliable communication on supported operating systems and applications.
 * **NEC PC-9861K** for the PC-98 series, which provides the COM2 and COM3 ports. These ports are not available on PC-98 machines without this card.
+* **Robotron EC 1834 ASK (K8075.10)** for the :ref:`Robotron EC 1834 <ec1834>`, which provides the COM1 and COM2 ports, the COM3 and COM4 ports, or both pairs, according to the *Adapters* setting.
 
 The *Configure* button opens a new window with settings specific to the selected card.
 
 COM1-4
 ^^^^^^
 
-The check box (left) enables emulation of the corresponding serial port. Any ports not provided by the machine's motherboard will be provided by the :ref:`serial card selected above <settings/ports:Serial card>`.
+The check box (left) enables emulation of the corresponding serial port. Any ports not provided by the machine's motherboard will be provided by the :ref:`serial card selected above <settings/ports:Serial card>`; ports provided by neither cannot be enabled.
 
 The dropdown (middle) selects an emulated device to connect to the serial port. Click |clear| to search for devices by name. The following devices are supported:
 
@@ -197,10 +202,10 @@ USB host controller card to emulate for adding USB ports. Only cards supported b
 
 .. note:: On machines with **on-board USB**, devices are only connected to the card selected here once no more on-board ports are available.
 
-Hub
-^^^
+Hub 1-2
+^^^^^^^
 
-USB hub to emulate for adding more USB ports to an existing controller. The hub itself takes up one of the controller's ports.
+USB hubs to emulate for adding more USB ports to an existing controller. Each hub takes up one of the controller's ports.
 
 Mass storage
 ^^^^^^^^^^^^

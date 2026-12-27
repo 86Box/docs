@@ -17,7 +17,7 @@ Network emulation mode to use on this card. See :doc:`../hardware/network` for m
 * **SLiRP:** creates a private network with a virtual router. Similar to the **NAT** mode on other emulators and virtualizers.
 * **PCap:** connects directly to a host network adapter. Similar to the **Bridge** mode on other emulators and virtualizers.
 * **VDE:** attaches to a virtual switch created by :ref:`hardware/network:VDE`. Only available on Linux and macOS hosts.
-* **TAP:** creates or attaches to a virtual bridge through :ref:`hardware/network:TAP`. Only available on Linux hosts.
+* **TAP:** creates or attaches to a virtual bridge or attaches to an existing TAP interface, through :ref:`hardware/network:TAP`. Only available on Linux hosts.
 * **Local Switch:** creates or attaches to a :ref:`virtual switch <hardware/network:Local Switch>` which automatically connects 86Box machines running on the same host and other hosts on the same network.
 
 .. note:: If PCap mode is not listed, make sure PCap is :ref:`enabled on your host and a supported network connection is present <hardware/network:PCap>`.
@@ -35,7 +35,7 @@ The *Configure* button opens a new window with settings specific to the selected
   * The **[LPT]** network adapters require a parallel port (LPT1 by default) not in use by :ref:`other parallel devices <settings/ports:LPT1-4>`; PLIP no longer requires the separate PLIP parallel device from previous 86Box versions.
   * The PLIP adapter is compatible with the DOS ``plip.com`` packet driver and the Linux ``plip`` driver; it is not compatible with the Windows Direct Cable Connection feature or any other parallel port networking implementations.
   * The **modem** is now a serial port device, which can be selected on the :ref:`Ports page <settings/ports:COM1-4>`. Any modems configured as a network adapter on previous 86Box versions are automatically moved to their respective serial ports.
-  * **PC Card** network adapters are configured through the :ref:`Other peripherals page <settings/peripherals:|pcmcia| PCMCIA>`.
+  * **PC Card** network adapters are configured through the :doc:`PCMCIA page <pcmcia>`.
 
 Options
 ^^^^^^^
@@ -48,6 +48,6 @@ Settings for the network emulation mode selected above. Only settings relevant t
 * **TFTP folder** / **Boot file:** provide files for network booting and other purposes through a TFTP server in **SLiRP** mode. See :ref:`hardware/network:SLiRP TFTP server` for more information.
 * **Interface:** host network adapter to use in **PCap** mode.
 * **VDE Socket:** virtual switch socket path to use in **VDE** mode. See the :ref:`VDE setup guide <hardware/network:VDE>` for more information.
-* **TAP Bridge Device:** virtual bridge name to use in **TAP** mode. See :ref:`hardware/network:TAP` for more information.
+* **TAP Bridge Device:** virtual bridge name, or ``tap:`` followed by the name of an existing interface, to use in **TAP** mode. See :ref:`hardware/network:TAP` for more information.
 * **Shared secret:** set a password to isolate networks in **Local Switch** mode. See :ref:`hardware/network:Shared secret` for more information.
 * **Hub Mode:** listen to every packet going through the network in **Local Switch** mode. See :ref:`hardware/network:Hub Mode` for more information.

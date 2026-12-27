@@ -109,7 +109,7 @@ Ports with **any other device** provide options to **Unplug** the device or **Mo
 |pcmcia| PC Cards
 -----------------
 
-A PC Card icon will appear if a :ref:`PC Card controller <settings/peripherals:|pcmcia| PCMCIA>` is enabled. Clicking the icon displays the controller's two sockets, with the following options available for each socket:
+A PC Card icon will appear if a :ref:`PC Card controller <settings/pcmcia:|pcmcia| PCMCIA>` is enabled. Clicking the icon displays the controller's two sockets, with the following options available for each socket:
 
 * **Empty:** remove the currently-inserted card from this socket.
 * A list of network and SCSI cards. Click on an entry to insert it into this socket.

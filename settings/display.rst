@@ -89,34 +89,6 @@ Emulate an **NEC PowerVR PCX1** or **PCX2** add-on 3D accelerator connected to t
 
 The *Configure* button opens a new window with settings specific to the accelerator card, such as the chip type.
 
-Video capture card
-^^^^^^^^^^^^^^^^^^
-
-Emulate a **Brooktree Bt848**, **Bt848A**, **Bt849A** or **Conexant Fusion 878A** video capture and TV tuner card connected to the PCI bus. Only available on machines with PCI slots. Click |clear| to search for cards by name.
-
-The *Configure* button opens a new window with settings specific to the capture card, such as FM radio support.
-
-Video input
-^^^^^^^^^^^
-
-Select what is connected to the video input of an emulated capture card, or of a video card with capture capabilities such as the **3dfx Voodoo3 3500 TV**. These settings are only displayed if any such card is selected above, and can be changed without a hard reset of the emulated machine.
-
-* **Source:** video signal to provide:
-
-  * **Off:** no signal.
-  * **Test pattern:** standard color bars.
-  * **Image:** still image file.
-  * **Local video:** video file, played in a loop.
-  * **Raw YUYV file:** uncompressed video file.
-  * **Network stream:** live video from an HTTP, HTTPS or RTP *Stream URL*.
-
-* **Field standard:** analog television standard of the video signal. Several variants of NTSC, PAL and SECAM are available. Match this with the region configured on the capture software.
-* **RF channel:** television channel through which TV tuners receive the video input, if no TV stations are configured below.
-* **Aspect ratio:** how to fit widescreen content into the 4:3 video frame.
-* **TV stations:** open a window for configuring up to 32 virtual stations for the emulated machine's TV tuners to receive. Each station has a channel, a name and a program, which can be a video file, network stream, still image, test pattern or the video input configured above.
-
-.. note:: The **Local video** and **Network stream** sources require `FFmpeg <https://ffmpeg.org>`_ to be installed on the host system. Its location can be set on the :ref:`Preferences window <usage/preferences:FFmpeg executable>`. See :ref:`settings/sound:FM radio stations` for configuring FM radio reception.
-
 |monitor| Monitor
 -----------------
 
@@ -158,3 +130,43 @@ Disable pixel and line doubling
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 Display low resolution video modes at their original size, without the doubling of pixels and lines performed by EGA, VGA and compatible hardware. A 320x200 mode, which such hardware outputs at 640x400, is displayed at 320x200. This is useful for taking original size :ref:`raw screenshots <usage/menubar:Tools>` and for shaders which perform their own scaling.
+
+|video_input| Video input
+-------------------------
+
+This tab is only displayed on machines with PCI slots, or if a video card with capture capabilities is selected.
+
+Video capture card
+^^^^^^^^^^^^^^^^^^
+
+Emulate a **Brooktree Bt848**, **Bt848A**, **Bt849A** or **Conexant Fusion 878A** video capture and TV tuner card connected to the PCI bus. Click |clear| to search for cards by name.
+
+The *Configure* button opens a new window with settings specific to the capture card, such as FM radio support.
+
+Video input
+^^^^^^^^^^^
+
+Select what is connected to the video input of an emulated capture card, or of a video card with capture capabilities. These settings are only displayed if any such card is selected, and can be changed without a hard reset of the emulated machine. The following video cards can be used:
+
+* **3dfx Voodoo3 3500 TV**.
+* **S3 ViRGE** series cards. On most models, a *Video input digitizer* with a TV tuner can be selected through the card's :ref:`Configure button <settings/display:Video>`.
+* **ATI All-In-Wonder 128**.
+* **Cirrus Logic GD5446** and **GD5480**, if *Video capture* is enabled through the card's *Configure* button.
+
+The following options are available:
+
+* **Source:** video signal to provide:
+
+  * **Off:** no signal.
+  * **Test pattern:** standard color bars.
+  * **Image:** still image file.
+  * **Local video:** video file, played in a loop.
+  * **Raw YUYV file:** uncompressed video file.
+  * **Network stream:** live video from an HTTP, HTTPS or RTP *Stream URL*.
+
+* **Field standard:** analog television standard of the video signal. Several variants of NTSC, PAL and SECAM are available. Match this with the region configured on the capture software. For mainland China channels, use **PAL-D/K** instead of **PAL-D**.
+* **RF channel:** television channel through which TV tuners receive the video input, if no TV stations are configured below.
+* **Aspect ratio:** how to fit widescreen content into the 4:3 video frame.
+* **TV stations:** open a window for configuring up to 32 virtual stations for the emulated machine's TV tuners to receive. Each station has a channel, a name and a program, which can be a video file, network stream, still image, test pattern or the video input configured above.
+
+.. note:: The **Local video** and **Network stream** sources require `FFmpeg <https://ffmpeg.org>`_ to be installed on the host system. Its location can be set on the :ref:`Preferences window <usage/preferences:FFmpeg executable>`. See :ref:`settings/sound:FM radio stations` for configuring FM radio reception.

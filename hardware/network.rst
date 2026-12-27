@@ -258,6 +258,13 @@ TAP is a simpler method for connecting 86Box machines and other applications tog
 
 The bridge name specified in the :ref:`network settings <settings/network:Options>` represents a virtual network: all applications set to the same bridge name will be connected to the same network. 86Box will automatically create the bridge if it doesn't already exist.
 
+Alternatively, enter ``tap:`` followed by an interface name, such as ``tap:tap0``, to attach to an **existing TAP interface** instead of creating one. 86Box will not change the interface's state or add it to a bridge. If the interface belongs to the user running 86Box, the permissions mentioned above are not required. For example, to create an interface named ``tap0`` for the current user:
+
+.. code-block:: bash
+
+   $ sudo ip tuntap add dev tap0 mode tap user $USER
+   $ sudo ip link set tap0 up
+
 Modem
 -----
 
@@ -339,6 +346,6 @@ For dialer software which does not support entering ``.`` or ``:`` as part of a 
 Telnet server
 ^^^^^^^^^^^^^
 
-By setting the modem's **TCP/IP listening port** option, a **dial-in server** is started on that port, allowing a Telnet client or another application to dial into the emulated machine by connecting to the host on the specified port number. The modem rings as soon as a TCP connection is received by the listening server; the server will refuse connections if an incoming or outgoing call is already active, as call waiting is not emulated.
+By setting the modem's **TCP/IP listening port** option, a **dial-in server** is started on that port, allowing a Telnet client or another application to dial into the emulated machine by connecting to the host on the specified port number. The modem rings as soon as a TCP connection is received by the listening server, although automatic answering only works while a program has the serial port open; the server will refuse connections if an incoming or outgoing call is already active, as call waiting is not emulated.
 
 For games and other applications that support dial-in, a connection **between 86Box machines** can be established with this mode, by configuring the first machine to listen as a server, and having the second machine dial into the first one's IP and port.

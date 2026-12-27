@@ -60,6 +60,6 @@ Each controller provides one or more SCSI buses, which are numbered starting fro
 3. Network cards with a SCSI interface, such as the **AMD PCnet-SCSI**;
 4. SCSI controllers #1 to #4 selected on this page;
 5. The :ref:`USB mass storage device <settings/ports:Mass storage>`;
-6. SCSI :ref:`PC Cards <settings/peripherals:|pcmcia| PCMCIA>`.
+6. SCSI :ref:`PC Cards <settings/pcmcia:|pcmcia| PCMCIA>`.
 
 The storage device pages display which controller corresponds to each bus when selecting a SCSI ID.

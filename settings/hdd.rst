@@ -20,7 +20,7 @@ Select a disk on the list and press *Properties*, or double-click it, to change 
 Model and audio
 ---------------
 
-The *Model* box on a hard disk's *Properties* window determines the **disk model** to emulate. Click |clear| to search for models by name or bus. Model profiles adjust the disk's identification data, as well as its performance according to rotation speed, physical layout and cache size. Generic profiles adjust performance to match an average period-correct disk, while the **RAM Disk** profile runs the disk as fast as the host can manage.
+The *Model* box on a hard disk's *Properties* window determines the **disk model** to emulate. Click |clear| to search for models by name or bus. The size and CHS parameters of the real disk are displayed next to each specific model. Model profiles adjust the disk's identification data, as well as its performance according to rotation speed, physical layout and cache size. Generic profiles adjust performance to match an average period-correct disk, while the **RAM Disk** profile runs the disk as fast as the host can manage.
 
 The *Configure* button next to the *Model* box allows for changing the disk's identification data (brand, model and revision) when a generic profile is selected on an IDE, SCSI or LPT disk.
 
@@ -35,6 +35,7 @@ The *Add new...* button opens a new window allowing you to create a new hard dis
 
 * **File name:** where to save the disk image file. See :ref:`hardware/diskimages:Hard disk images` for a list of supported image formats.
 * **Cylinders/Heads/Sectors:** CHS parameters for the disk image. These boxes control the *Size (MB)* box below.
+* **Sector size:** size of each sector in bytes. This is automatically set to 256 bytes for HDI images on the SASI bus of a :ref:`NEC PC-98 <pc98>` machine, or 512 bytes for any other new image.
 * **Size (MB):** the disk image's size in MB. This box controls the *Cylinders*, *Heads* and *Sectors* boxes above. There are limits to how big a hard disk image can be; see :ref:`hardware/diskimages:Hard disk size limits` for more information.
 * **Type:** list of common disk sizes. Selecting one of these fills in the CHS parameters above.
 * **Bus:** storage bus to attach the disk to. The **LPT** bus corresponds to an external drive connected to the parallel port.
